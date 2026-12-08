@@ -1,7 +1,6 @@
 import imgBg from '../../assets/exported/4c14a5360c544b3c55a2fce6037a5999b5fced51.png'
 import imgGoggles from '../../assets/exported/b0d37546394aa9419041267d4a2fe2d819171a2c.png'
 import imgImage313 from '../../assets/exported/bbb75aaffbdacd9f59391f6186cf7fbf3452f1be.png'
-import imgImage528 from '../../assets/exported/abfc3985a9c51c37300a0044a975391f089a1008.png'
 import imgRectangle534 from '../../assets/exported/4f7c15403e2676668bead741fc5a0fa54ebdf7b2.svg'
 import imgScreen from '../../assets/exported/8281c26f455abd6701ab37b6f751a0455eaae366.png'
 import MockUp from '../../../public/img/main.png'
@@ -34,7 +33,6 @@ const SLIDES = [
       'AI가 대원의 누적 피로도를 분석해 안전한 교대 타이밍을 먼저 제어하고, 복귀 중 무전 기록을 토대로 보고서 초안까지 자동으로 완성합니다.',
     descriptionJa:
       'AIが隊員の累積疲労度を分析し安全な交代タイミングを調整し、帰還中の無線記録をもとに報告書の草案まで自動で完成させます。',
-    offset: 0,
   },
   {
     id: 'screen',
@@ -44,7 +42,6 @@ const SLIDES = [
       '대원이 현장에 진입하기 전, 선투입되어 내부 구조와 위험 요소를 선제 파악합니다. 진입 전 탐색 시간을 100% 단축하여 초기 진압 성공률을 극대화합니다.',
     descriptionJa:
       '消防士が進入する前に火災中心部へ先行投入され、室内構造を探索し、崩壊リスクを診断します。',
-    offset: -1723,
   },
   {
     id: 'goggles',
@@ -54,7 +51,6 @@ const SLIDES = [
       '선제 확보된 3D 데이터와 안전 경로를 실시간 투사해, 대원이 현장을 주도적이고 신속하게 대응할 수 있도록 지원합니다.',
     descriptionJa:
       '現場隊員の視野をリアルタイムで確保し、危険要素を可視化。火災現場でも地形と要救助者を識別し、迅速な進入を支援します。',
-    offset: -3846,
   },
 ] as const
 
@@ -133,7 +129,7 @@ export default function DevicesSection({ lang }: DevicesSectionProps) {
 
   return (
     <section
-      className="devices-section relative h-[1156px] w-full overflow-hidden bg-fica-black"
+      className="devices-section relative w-full overflow-hidden bg-fica-black"
       data-name="section5"
     >
       <div className="pointer-events-none absolute inset-x-0 top-0 aspect-[1920/958] opacity-20">
@@ -144,13 +140,13 @@ export default function DevicesSection({ lang }: DevicesSectionProps) {
         />
       </div>
 
-      <div className="absolute inset-x-0 top-[214px] page-gutter">
+      <div className="device-heading relative">
         <h2
           className={`${
             lang === 'ko'
-              ? 'text-[50px] leading-[1.2] tracking-[-1.6px]'
-              : 'max-w-1xl text-4xl leading-[1.3] tracking-[-1px] md:text-[50px]'
-          } max-w-1xl font-semibold text-white`}
+              ? 'text-[50px] tracking-[-1.6px]'
+              : 'text-[50px] tracking-[-1px]'
+          } font-semibold leading-[1.3] text-white`}
         >
           {copy.title.split('\n').map((line, index) => (
             <span key={`${line}-${index}`} className="block">
@@ -160,14 +156,14 @@ export default function DevicesSection({ lang }: DevicesSectionProps) {
         </h2>
       </div>
 
-      <div className="device-visual" aria-live="polite">
+      <div className="device-visual">
         <div key={activeIndex}>
           <ScaledArtwork width={1024} height={720}>{slideImages[activeIndex]}</ScaledArtwork>
         </div>
       </div>
 
       <p
-        key={activeIndex}
+        aria-live="polite"
         className={`device-description max-w-[483px] text-2xl leading-[1.6] tracking-[-0.48px] text-fica-text/80 ${
           lang === 'ko' ? 'md:text-[24px]' : 'md:text-[20px]'
         }`}

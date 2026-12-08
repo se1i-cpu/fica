@@ -28,7 +28,7 @@ function IconColumn({
 }) {
   return (
     <div
-      className={`relative flex w-[38px] shrink-0 flex-col gap-[80px] ${align === 'end' ? 'items-end' : 'items-start'}`}
+      className={`design-icon-column relative flex flex-col ${align === 'end' ? 'items-end' : 'items-start'}`}
       data-name="icon"
     >
       {children}
@@ -43,11 +43,7 @@ export default function DesignSystemIconGrid() {
       data-name="icon"
     >
       <SectionBadge>Icons</SectionBadge>
-      <div className="w-full overflow-x-auto md:overflow-visible">
-        <div
-          className="relative flex w-full min-w-[1520px] shrink-0 items-start justify-between md:min-w-0"
-          data-name="icon_area"
-        >
+      <div className="design-icon-grid w-full">
           <IconColumn>
             <IconBox size="size-[37.203px]">
               <IconSvg inset="bottom-1/4 left-[8.85%] right-[8.85%] top-1/4" name="subtract" />
@@ -192,7 +188,7 @@ export default function DesignSystemIconGrid() {
               <IconSvg inset="inset-[12.5%_8.33%_8.33%_8.33%]" name="vector21" />
             </IconBox>
             <IconBox size="size-[38px]">
-              <div className="absolute left-[4.07px] top-[23.38px] h-[3.05px] w-[40.669px] text-fica-text">
+              <div className="absolute inset-x-[4.07px] top-[23.38px] aspect-[40.669/3.05] text-fica-text">
                 <ColorizableSvg svg={designSystemIcons.rectangle440} />
               </div>
             </IconBox>
@@ -218,7 +214,6 @@ export default function DesignSystemIconGrid() {
               <IconSvg inset="inset-[13.17%_8.33%_16.57%_8.33%]" name="vector26" />
             </IconBox>
           </IconColumn>
-        </div>
       </div>
     </div>
   )

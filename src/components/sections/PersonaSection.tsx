@@ -14,7 +14,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 function PersonaConnectorLine() {
   return (
     <div
-      className="pointer-events-none flex h-[160px] w-full items-center justify-center mt-10"
+      className="persona-connector pointer-events-none"
       data-name="line"
       aria-hidden
     >
@@ -44,31 +44,31 @@ type PersonaCardProps = {
 function PersonaCard({ name, age, role, photo, quote, painPoints, needs }: PersonaCardProps) {
   const t = useSectionCopy("PersonaSection")
   return (
-    <article className="flex h-full flex-col rounded-[30px] bg-[#141414] px-[34px] pt-[48px] pb-[48px]">
-      <div className="mb:justify-between mb-auto flex flex-col gap:justify-between sm:flex-row sm:items-start sm:justify-between">
-        <div className="size-[190px] shrink-0 overflow-hidden rounded-full bg-fica-dark">
+    <article className="persona-card rounded-[30px] bg-[#141414]">
+      <header className="persona-card-header">
+        <div className="persona-avatar overflow-hidden rounded-full bg-fica-dark">
           <img src={photo} alt="" className="size-full object-cover" />
         </div>
-        <div className="max-w-md">
-          <div className="mb-1 flex items-center gap-4">
+        <div className="min-w-0">
+          <div className="mb-1 flex flex-wrap items-baseline gap-x-3 gap-y-1">
             <span className="text-2xl text-fica-text">{name}</span>
             <span className="text-lg text-fica-text">{age}</span>
           </div>
-          <p className="mb-11 text-[16px] text-fica-muted">{role}</p>
+          <p className="mb-4 text-[16px] text-fica-muted">{role}</p>
           <p className="text-[16px] leading-[1.6] text-fica-muted">{quote}</p>
         </div>
-      </div>
-      <div className="mt-8 mb-4">
+      </header>
+      <div className="persona-panel">
         <p className="mb-2 px-2 text-lg font-bold text-fica-text">Pain Point</p>
-        <div className="rounded-[15px] bg-[#1d1d1d] px-[28px] py-6 text-[16px] leading-[1.43] text-fica-text">
+        <div className="persona-panel-copy rounded-[15px] bg-[#1d1d1d] text-[16px] leading-[1.43] text-fica-text">
           {painPoints.map((point) => (
             <p key={point}>{t(point)}</p>
           ))}
         </div>
       </div>
-      <div className="mb-0">
+      <div className="persona-panel">
         <p className="mb-2 px-2 text-lg font-bold text-fica-yellow">Needs</p>
-        <div className="rounded-[15px] bg-fica-yellow px-[28px] py-6 text-[16px] font-semibold leading-[1.43] text-fica-dark">
+        <div className="persona-panel-copy rounded-[15px] bg-fica-yellow text-[16px] font-semibold leading-[1.43] text-fica-dark">
           {needs.map((need) => (
             <p key={need}>{t(need)}</p>
           ))}
@@ -84,10 +84,11 @@ export default function PersonaSection() {
   const connectorRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
+    let timer: number | undefined
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          window.setTimeout(() => setIsConnectorVisible(true), 800)
+          timer = window.setTimeout(() => setIsConnectorVisible(true), 800)
           observer.disconnect()
         }
       },
@@ -96,81 +97,82 @@ export default function PersonaSection() {
 
     if (connectorRef.current) observer.observe(connectorRef.current)
 
-    return () => observer.disconnect()
+    return () => {
+      observer.disconnect()
+      window.clearTimeout(timer)
+    }
   }, [])
 
   return (
     <section
-      className="persona-section relative w-full min-h-[1784px] overflow-hidden bg-fica-black"
+      className="persona-section relative w-full overflow-hidden bg-fica-black"
       data-name="section8"
     >
       <div
-        className="pointer-events-none absolute bottom-0 left-[167px] h-[995px] w-[1652px] max-w-[calc(100%-334px)]"
+        className="persona-artwork pointer-events-none absolute bottom-0"
         data-name="image 567"
       >
         <img src={imgFlow} alt="" className="size-full object-cover" />
       </div>
 
-      <div className="relative z-10 pt-[320px] page-gutter">
-        <p className="mb-32 font-[family-name:var(--font-clash)] text-[28px] font-semibold text-fica-yellow">
+      <div className="persona-content relative z-10 page-gutter">
+        <p className="persona-heading font-[family-name:var(--font-clash)] text-[28px] font-semibold text-fica-yellow">
           Persona
         </p>
-        <div className="mb-30">
-          <div className="grid w-full gap-[30px] lg:grid-cols-2">
-            <PersonaCard
-              name={t("Minjun Kim ㅣ")}
-              age={t("Male, 34")}
-              role={
-                <>
+        <div className="research-card-grid">
+          <PersonaCard
+            name={t("Minjun Kim ㅣ")}
+            age={t("Male, 34")}
+            role={
+              <>
                 {t("119 Rescue Team, Fire Station in Gyeonggi Province")}
                 <br />
                 {t("7 Years of Service")}
-                </>
-              }
-              photo={imgProfile1}
-              quote={t("“Before entering, I review the robot-generated 3D map of the scene through my AR goggles. Even in dense smoke, I can move directly toward the fire source and victims without hesitation, significantly reducing response time.”")}
-              painPoints={[
-                'Entering unfamiliar structures leads to lengthy search and waiting times.',
-                'Firefighters are forced to rely on radio communication when accessing critical information.',
-              ]}
-              needs={[
-                'Receive real-time hazard information before entering the scene.',
-                'Follow the fastest rescue route even in dense smoke to minimize response time.',
-              ]}
-            />
-            <PersonaCard
-              name={t("Yiseul Choi ㅣ")}
-              age={t("Female, 28")}
-              role={
-                <>
+              </>
+            }
+            photo={imgProfile1}
+            quote={t("“Before entering, I review the robot-generated 3D map of the scene through my AR goggles. Even in dense smoke, I can move directly toward the fire source and victims without hesitation, significantly reducing response time.”")}
+            painPoints={[
+              'Entering unfamiliar structures leads to lengthy search and waiting times.',
+              'Firefighters are forced to rely on radio communication when accessing critical information.',
+            ]}
+            needs={[
+              'Receive real-time hazard information before entering the scene.',
+              'Follow the fastest rescue route even in dense smoke to minimize response time.',
+            ]}
+          />
+          <PersonaCard
+            name={t("Yiseul Choi ㅣ")}
+            age={t("Female, 28")}
+            role={
+              <>
                 {t("Fire Suppression Unit, Fire Station in Gyeongsangbuk-do")}
                 <br />
                 {t("4 Years of Service")}
-                </>
-              }
-              photo={imgProfile2}
-              quote={t("“Since the robot starts recording operational data before entry, the time previously spent reconstructing events and writing reports after deployment has been virtually eliminated.”")}
-              painPoints={[
-                'Incident data must be reconstructed after operations.',
-                'Extensive paperwork consumes valuable recovery time.',
-              ]}
-              needs={[
-                'Real-time automatic data logging.',
-                'One-click report generation from collected field data.',
-              ]}
-            />
-          </div>
+              </>
+            }
+            photo={imgProfile2}
+            quote={t("“Since the robot starts recording operational data before entry, the time previously spent reconstructing events and writing reports after deployment has been virtually eliminated.”")}
+            painPoints={[
+              'Incident data must be reconstructed after operations.',
+              'Extensive paperwork consumes valuable recovery time.',
+            ]}
+            needs={[
+              'Real-time automatic data logging.',
+              'One-click report generation from collected field data.',
+            ]}
+          />
         </div>
-        <div 
-        ref={connectorRef}
-        className={`transition-all duration-1000 ease-out ${
-          isConnectorVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-[50px]'
-        }`}
-      >
-        <PersonaConnectorLine />
-      </div>
-        <div className="mt-[200px] mb-[310px] text-center">
-          <p className="mb-16 font-[family-name:var(--font-clash)] text-[30px] font-semibold text-fica-yellow">
+        <div
+          ref={connectorRef}
+          className={`transition-all duration-1000 ease-out ${
+            isConnectorVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-[50px]'
+          }`}
+        >
+          <PersonaConnectorLine />
+        </div>
+        <div className="persona-insight text-center">
+          <p className="font-[family-name:var(--font-clash)] text-[30px] font-semibold text-fica-yellow">
             Insight
           </p>
           <p className="text-[38px] leading-[1.37] tracking-[-0.76px] text-fica-text">

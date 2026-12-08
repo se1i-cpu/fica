@@ -1,6 +1,9 @@
 @import 'tailwindcss';
 @import './responsive.css';
 @import './typography.css';
+@import './design-layout.css';
+@import './research-layout.css';
+@import './service-layout.css';
 
 @theme {
   --color-fica-yellow: #f3ff47;

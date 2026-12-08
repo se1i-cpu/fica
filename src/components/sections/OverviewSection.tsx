@@ -26,7 +26,7 @@ export default function OverviewSection({ lang }: OverviewSectionProps) {
   const copy = overviewCopy[lang]
 
   return (
-    <section className="overview-section flex min-h-[1180px] w-full flex-col justify-end bg-fica-black pb-[138px] page-gutter">
+    <section className="overview-section flex w-full flex-col justify-end bg-fica-black page-gutter">
       <div className="flex max-w-5xl flex-col gap-7">
         <p className="font-[family-name:var(--font-clash)] text-[28px] font-semibold leading-[1.5] text-fica-yellow">
           {copy.badge}

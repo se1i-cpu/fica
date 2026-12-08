@@ -31,7 +31,7 @@ export default function StatsSection({ lang }: StatsSectionProps) {
   return (
     <section id="planning" className="stats-section relative w-full bg-fica-black" data-name="section4">
       <div
-        className="relative h-[1080px] w-full overflow-hidden"
+        className="stats-video relative flex w-full items-end overflow-hidden"
         data-name="video_area"
       >
         <video
@@ -39,17 +39,17 @@ export default function StatsSection({ lang }: StatsSectionProps) {
           loop
           muted
           playsInline
-          className="absolute top-0 left-[calc(50%+1px)] h-[1080px] w-[2084px] max-w-none -translate-x-1/2 object-cover opacity-40"
+          className="absolute inset-0 size-full object-cover opacity-40"
           aria-hidden
         >
           <source src="/videos/section4.mp4" type="video/mp4" />
         </video>
 
-        <div className="absolute bottom-[109px] left-0 right-0 flex flex-col items-center gap-7 text-center not-italic page-gutter">
+        <div className="stats-title relative flex w-full flex-col items-center gap-7 text-center not-italic page-gutter">
           <p className={`${lang === 'ko' ? 'text-[24px] leading-[1.5] tracking-[-0.48px]' : 'text-2xl leading-[1.5] tracking-[-0.48px] md:text-[20px]'} font-medium text-fica-text/80`}>
             {copy.badge}
           </p>
-          <h2 className={`${lang === 'ko' ? 'text-[80px] leading-[1.05] tracking-[-2.4px]' : 'text-5xl leading-[1.23] tracking-[-1.6px] md:text-[48px]'} font-bold text-white`}>
+          <h2 className={`${lang === 'en' ? 'text-[40px] md:text-[48px]' : 'text-[80px]'} text-balance font-bold leading-[1.23] tracking-[-1.6px] text-white`}>
             {copy.title.split('\n').map((line, index) => (
               <span key={`${line}-${index}`} className="block">
                 {line}
@@ -59,7 +59,7 @@ export default function StatsSection({ lang }: StatsSectionProps) {
         </div>
       </div>
 
-      <div className="pt-[60px] pb-[200px] page-gutter">
+      <div className="stats-description page-gutter">
         <p className={`${lang === 'ko' ? 'max-w-[745px] text-[24px] leading-[1.6] tracking-[-0.48px]' : 'max-w-[745px] text-2xl leading-[1.6] tracking-[-0.48px] md:text-[20px]'} text-fica-text/80`}>
           {copy.description}
         </p>

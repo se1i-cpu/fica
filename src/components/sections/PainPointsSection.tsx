@@ -48,7 +48,7 @@ const arrowPrototypeFrames: ChevronFrame[][] = [
 function ProfileAvatar({ variant, src, name }: { variant: 1 | 2; src: string; name: string }) {
   if (variant === 1) {
     return (
-      <div className="relative size-[167px] shrink-0 rounded-full bg-fica-dark">
+      <div className="testimonial-avatar relative shrink-0 overflow-hidden rounded-full bg-fica-dark">
         <div className="absolute inset-[6.98%_0_0_0]">
           <img
             src={src}
@@ -63,14 +63,8 @@ function ProfileAvatar({ variant, src, name }: { variant: 1 | 2; src: string; na
   }
 
   return (
-    <div className="relative size-[167px] shrink-0 overflow-hidden rounded-full bg-fica-dark">
-      <div className="absolute left-1/2 top-1/2 size-[167px] -translate-x-1/2 -translate-y-1/2">
-        <img
-          src={src}
-          alt={name}
-          className="pointer-events-none absolute inset-0 size-full object-cover"
-        />
-      </div>
+    <div className="testimonial-avatar relative shrink-0 overflow-hidden rounded-full bg-fica-dark">
+      <img src={src} alt={name} className="pointer-events-none absolute inset-0 size-full object-cover" />
     </div>
   )
 }
@@ -166,7 +160,6 @@ const testimonials = [
     profileVariant: 1 as const,
     quote:
       'Building information is available,but it is difficult to access during actual entry and rescue operations.',
-    contentWidth: 'w-[637px]',
   },
   {
     name: 'Hyeonjin Lee',
@@ -175,7 +168,6 @@ const testimonials = [
     profileVariant: 2 as const,
     quote:
       'Building information is available to command units. However, firefighters must rely on the control center to access it',
-    contentWidth: 'w-[646px]',
   },
 ]
 
@@ -221,8 +213,8 @@ export default function PainPointsSection() {
       className="pain-section relative w-full bg-fica-black"
       data-name="section7_1"
     >
-      <div className="mx-auto flex w-full max-w-[1920px] flex-col items-center gap-[100px]">
-        <div className="flex w-full flex-col items-start gap-[28px] page-gutter">
+      <div className="pain-content page-gutter">
+        <div className="flex min-w-0 flex-col items-start gap-[28px]">
           <p className="w-full font-[family-name:var(--font-clash)] text-[28px] font-semibold leading-[1.5] text-fica-yellow">
             Pain Points
           </p>
@@ -232,84 +224,52 @@ export default function PainPointsSection() {
           </h2>
         </div>
 
-        <div className="relative min-h-[988px] w-full">
-          <div className="flex w-full flex-col items-center gap-[24px]">
-            <div className="flex w-full flex-col items-center">
-              <div className="mb-[-16px] flex h-[435px] w-full flex-col items-end gap-[19px] page-gutter">
-                <div className="flex w-full items-center gap-[30px]">
-                  {testimonials.map((item) => (
-                    <article
-                      key={item.name}
-                      className="relative min-w-0 flex-1 rounded-[30px] bg-[#141414] aspect-[737/389]"
-                    >
-                      <div
-                        className={`absolute left-[50px] top-[36px] flex flex-col gap-[44px] ${item.contentWidth}`}
-                      >
-                        <div className="flex items-center gap-[38px]">
-                          <ProfileAvatar
-                            variant={item.profileVariant}
-                            src={item.photo}
-                            name={t(item.name)}
-                          />
-                          <div className="flex w-[228px] flex-col leading-[1.5]">
-                            <p className="text-[30px] font-bold tracking-[-0.6px] text-fica-text">
-                              {t(item.name)}
-                            </p>
-                            <p className="whitespace-nowrap text-[20px] tracking-[-0.4px] text-fica-muted">
-                              {t(item.station)}
-                            </p>
-                          </div>
-                        </div>
-                        <p className="text-[24px] leading-[1.6] tracking-[-0.48px] text-fica-text">
-                          {t(item.quote)}
-                        </p>
-                      </div>
-                    </article>
-                  ))}
-                </div>
-                <p className="w-full text-right text-[18px] leading-[1.5] tracking-[-0.36px] text-[#666666]">
-                  {t("Based on Real Survey Responses")}
-                </p>
-              </div>
-
-              <div 
-                ref={arrowContainerRef}
-                className={`flex h-[113px] w-[17.3205px] shrink-0 items-start justify-center transition-all duration-1000 ease-out ${
-                  isArrowVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-10'
-                }`}
-              >
-                <VerticalDashedArrow />
-              </div>
-            </div>
-
-            <div className="w-full page-gutter">
-              <article
-                ref={lastArticleRef}
-                className={`relative h-[262px] w-full rounded-[30px] bg-[#141414] transition-all duration-1000 ease-out ${
-                  isArticleVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-                }`}
-              >
-                <div className="absolute left-1/2 top-[calc(50%-2.5px)] flex w-full max-w-[1120px] -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-[28px] px-6 text-center">
-                  <h3 className="w-full whitespace-nowrap text-[32px] font-bold leading-[1.4] tracking-[-0.64px] text-fica-yellow">
-                    {t("Entering Without Information Creates Critical Operational Risks")}
-                  </h3>
-                  <div className="w-full text-[24px] leading-[1.6] tracking-[-0.48px] text-fica-muted opacity-80">
-                    <p className="mb-0">
-                      {t("Without pre-entry information, firefighters face greater uncertainty and operational risk.")}
-                    </p>
-                    
-                    <p>
-                      {t("This information gap increases psychological pressure and affects decision-making in the field.")}
-                    </p>
+        <div>
+          <div className="research-card-grid">
+            {testimonials.map((item) => (
+              <article key={item.name} className="testimonial-card rounded-[30px] bg-[#141414]">
+                <header className="testimonial-header">
+                  <ProfileAvatar variant={item.profileVariant} src={item.photo} name={t(item.name)} />
+                  <div className="min-w-0">
+                    <p className="text-[30px] font-bold tracking-[-0.6px] text-fica-text">{t(item.name)}</p>
+                    <p className="text-[20px] tracking-[-0.4px] text-fica-muted">{t(item.station)}</p>
                   </div>
-                </div>
+                </header>
+                <p className="text-[24px] leading-[1.6] tracking-[-0.48px] text-fica-text">{t(item.quote)}</p>
               </article>
-            </div>
+            ))}
           </div>
+          <p className="research-citation text-[18px] leading-[1.5] tracking-[-0.36px] text-[#666666]">
+            {t("Based on Real Survey Responses")}
+          </p>
 
-          <div className="absolute left-1/2 top-[931px] -translate-x-1/2 md:left-[943.5px] md:translate-x-0">
-            <ScrollChevrons />
+          <div
+            ref={arrowContainerRef}
+            className={`research-arrow transition-all duration-1000 ease-out ${
+              isArrowVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-10'
+            }`}
+          >
+            <VerticalDashedArrow />
           </div>
+          <article
+            ref={lastArticleRef}
+            className={`research-summary rounded-[30px] bg-[#141414] transition-opacity duration-1000 ease-out ${
+              isArticleVisible ? 'opacity-100' : 'opacity-0'
+            }`}
+          >
+            <div className="research-summary-body">
+              <h3 className="text-[32px] font-bold leading-[1.4] tracking-[-0.64px] text-fica-yellow">
+                {t("Entering Without Information Creates Critical Operational Risks")}
+              </h3>
+              <div className="text-[24px] leading-[1.6] tracking-[-0.48px] text-fica-muted opacity-80">
+                <p>{t("Without pre-entry information, firefighters face greater uncertainty and operational risk.")}</p>
+                <p>{t("This information gap increases psychological pressure and affects decision-making in the field.")}</p>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div className="mx-auto">
+          <ScrollChevrons />
         </div>
       </div>
     </section>

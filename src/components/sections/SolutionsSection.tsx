@@ -66,7 +66,7 @@ function HorizontalDashedArrow() {
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden
-      className="absolute left-[120px] top-[295px]"
+      className="solution-pie-arrow absolute left-[120px]"
     >
       <circle cx="6" cy="6" r="6" fill="#FEF27A" opacity="0.4" transform="rotate(180 6 6)" />
       <line
@@ -86,7 +86,7 @@ function DonutChart() {
   const t = useSectionCopy("SolutionsSection")
   return (
     <div
-      className="relative mb-[-118px] size-[351px] shrink-0 z-[2]"
+      className="relative size-[351px] shrink-0"
       data-name="circle graph"
     >
       <svg
@@ -151,7 +151,7 @@ function DonutChart() {
         <p className="text-[16px] leading-[1.41] tracking-[-0.32px]">{t("Fear of Stigma")}</p>
       </div>
 
-      <div className="absolute left-[298.5px] top-[99px] -translate-x-1/2 whitespace-nowrap text-center text-[#121212]">
+      <div className="absolute left-[291px] top-[99px] w-[106px] -translate-x-1/2 text-center text-[#121212]">
         <p className="font-[family-name:var(--font-clash)] text-[20px] font-semibold leading-[1.41] tracking-[-0.4px]">
           39.3%
         </p>
@@ -165,10 +165,10 @@ function PieChart() {
   const t = useSectionCopy("SolutionsSection")
   return (
     <div
-      className="relative mb-[-118px] h-[350px] w-[463px] shrink-0 z-[2]"
+      className="relative h-[350px] w-[463px] shrink-0"
       data-name="graph_area"
     >
-      <p className="absolute left-[-42px] top-[300.5px] -translate-y-1/2 whitespace-nowrap text-[18px] leading-[1.6] tracking-[-0.36px] text-[#999]">
+      <p className="solution-pie-label absolute left-[-42px] w-[150px] -translate-y-1/2 text-[18px] leading-[1.3] tracking-[-0.36px] text-[#999]">
         {t("64% of Firefighters")}
       </p>
 
@@ -210,24 +210,18 @@ function SolutionCard({
   number,
   title,
   description,
-  contentWidth,
 }: {
   number: string
   title: ReactNode
   description: string
-  contentWidth: string
 }) {
   return (
-    <article className="relative z-[1] h-[322px] w-full shrink-0 rounded-[30px] bg-[#141414]">
-      <div className={`absolute left-[50px] top-[53px] flex flex-col gap-[18px] ${contentWidth}`}>
-        <div className="flex w-full flex-col gap-[6px] font-bold">
-          <p className="text-[20px] leading-[1.6] tracking-[-0.4px] text-fica-muted">{number}</p>
-          <h3 className="text-[24px] leading-[1.55] tracking-[-0.48px] text-fica-text">{title}</h3>
-        </div>
-        <p className="text-[20px] font-medium leading-[1.5] tracking-[-0.4px] text-fica-muted">
-          {description}
-        </p>
-      </div>
+    <article className="solution-card rounded-[30px] bg-[#141414]">
+      <p className="text-[20px] font-bold leading-[1.6] tracking-[-0.4px] text-fica-muted">{number}</p>
+      <h3 className="mt-1.5 text-[24px] font-bold leading-[1.55] tracking-[-0.48px] text-fica-text">{title}</h3>
+      <p className="mt-[18px] text-[20px] font-medium leading-[1.5] tracking-[-0.4px] text-fica-muted">
+        {description}
+      </p>
     </article>
   )
 }
@@ -240,15 +234,17 @@ export default function SolutionsSection() {
   const articleRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
+    let arrowTimer: number | undefined
+    let articleTimer: number | undefined
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             if (entry.target === arrowContainerRef.current) {
-              window.setTimeout(() => setIsArrowVisible(true), 800)
+              arrowTimer = window.setTimeout(() => setIsArrowVisible(true), 800)
             }
             if (entry.target === articleRef.current) {
-              window.setTimeout(() => setIsArticleVisible(true), 800)
+              articleTimer = window.setTimeout(() => setIsArticleVisible(true), 800)
             }
             observer.unobserve(entry.target)
           }
@@ -260,85 +256,79 @@ export default function SolutionsSection() {
     if (arrowContainerRef.current) observer.observe(arrowContainerRef.current)
     if (articleRef.current) observer.observe(articleRef.current)
 
-    return () => observer.disconnect()
+    return () => {
+      observer.disconnect()
+      window.clearTimeout(arrowTimer)
+      window.clearTimeout(articleTimer)
+    }
   }, [])
 
   return (
     <section className="solutions-section relative w-full bg-fica-black" data-name="section7_2">
-      <div className="mx-auto flex w-full max-w-[1920px] flex-col items-center gap-[24px] pt-[150px]">
-        <div className="flex w-full flex-col items-center">
-          <div className="mb-[-16px] flex w-full flex-col items-end gap-[17px] page-gutter">
-            <div className="flex w-full flex-wrap items-end justify-center gap-[30px] lg:flex-nowrap lg:justify-start">
-              <div className="flex w-full max-w-[745px] flex-col items-end isolate lg:w-[745px]">
-                <ScaledArtwork width={351} height={351}><DonutChart /></ScaledArtwork>
-                <SolutionCard
-                  number="01"
-                  title={
-                    <>
-                      {t("Barriers to Mental Health Support:")}
-                      <br />
-                      {t("Stigma & Accessibility")}
-                    </>
-                  }
-                  description={t("Concerns about stigma and limited accessibility leave 63.1% of firefighters underserved, creating barriers to meaningful recovery and psychological support.")}
-                  contentWidth="w-[500px] max-w-[calc(100%-48px)]"
-                />
-              </div>
-
-              <div className="flex w-full max-w-[745px] flex-col items-end isolate lg:w-[745px]">
-                <ScaledArtwork width={510} height={350}><div className="ml-[47px]"><PieChart /></div></ScaledArtwork>
-                <SolutionCard
-                  number="02"
-                  title={
-                    <>
-                    {t("Administrative Burden as a")}
-                    <br />
-                    {t("Major Stress Factor")}
-                    </>
-                  }
-                  description={t("For 64% of firefighters, extensive reporting requirements and sleep deprivation are major contributors to stress. Post-incident administrative workloads continue to hinder recovery and overall well-being.")}
-                  contentWidth="w-[679px] max-w-[calc(100%-48px)]"
-                />
-              </div>
-            </div>
-
-            <p className="w-full text-right text-[16px] font-medium leading-[1.5] tracking-[-0.32px] text-[#666666]">
-              {t("Source: 2023 Firefighters' Mental Health Survey")}
-            </p>
+      <div className="solutions-content page-gutter">
+        <div className="research-card-grid">
+          <div className="solution-chart-card">
+            <ScaledArtwork width={510} height={351}>
+              <div className="ml-[159px]"><DonutChart /></div>
+            </ScaledArtwork>
+            <SolutionCard
+              number="01"
+              title={
+                <>
+                  {t("Barriers to Mental Health Support:")}
+                  <br />
+                  {t("Stigma & Accessibility")}
+                </>
+              }
+              description={t("Concerns about stigma and limited accessibility leave 63.1% of firefighters underserved, creating barriers to meaningful recovery and psychological support.")}
+            />
           </div>
 
-          <div
-            ref={arrowContainerRef}
-            className={`flex h-[113px] w-[17.3205px] shrink-0 items-start justify-center transition-all duration-1000 ease-out ${
-              isArrowVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-[100px]'
-            }`}
-          >
-            <VerticalDashedArrow />
+          <div className="solution-chart-card solution-chart-card-wide">
+            <ScaledArtwork width={510} height={351}>
+              <div className="ml-[47px]"><PieChart /></div>
+            </ScaledArtwork>
+            <SolutionCard
+              number="02"
+              title={
+                <>
+                  {t("Administrative Burden as a")}
+                  <br />
+                  {t("Major Stress Factor")}
+                </>
+              }
+              description={t("For 64% of firefighters, extensive reporting requirements and sleep deprivation are major contributors to stress. Post-incident administrative workloads continue to hinder recovery and overall well-being.")}
+            />
           </div>
         </div>
 
-        <div className="w-full page-gutter">
-          <article
-            ref={articleRef}
-            className={`relative h-[262px] w-full rounded-[30px] bg-[#141414] transition-all duration-1000 ease-out ${
-              isArticleVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-            }`}
-          >
-            <div className="absolute left-1/2 top-[calc(50%+0.5px)] flex w-full max-w-[1120px] -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-[28px] px-6 text-center">
-              <h3 className="w-full whitespace-nowrap text-[32px] font-bold leading-[1.4] tracking-[-0.64px] text-fica-yellow">
-                {t("Information Gaps Lead to Stress and Administrative Bottlenecks")}
-              </h3>
-              <div className="w-max text-[24px] leading-[1.5] tracking-[-0.48px] text-fica-muted opacity-80">
-                <p className="mb-0">
-                  {t("Limited situational awareness increases the risk of traumatic incidents, while the lack of")}
-                </p>
-                <p className="whitespace-nowrap">
-                  {t("automated logs leads to extensive post-incident reporting workloads.")}
-                </p>
-              </div>
-            </div>
-          </article>
+        <p className="research-citation text-[16px] font-medium leading-[1.5] tracking-[-0.32px] text-[#666666]">
+          {t("Source: 2023 Firefighters' Mental Health Survey")}
+        </p>
+        <div
+          ref={arrowContainerRef}
+          className={`research-arrow transition-all duration-1000 ease-out ${
+            isArrowVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-[100px]'
+          }`}
+        >
+          <VerticalDashedArrow />
         </div>
+        <article
+          ref={articleRef}
+          className={`research-summary rounded-[30px] bg-[#141414] transition-opacity duration-1000 ease-out ${
+            isArticleVisible ? 'opacity-100' : 'opacity-0'
+          }`}
+        >
+          <div className="research-summary-body">
+            <h3 className="text-[32px] font-bold leading-[1.4] tracking-[-0.64px] text-fica-yellow">
+              {t("Information Gaps Lead to Stress and Administrative Bottlenecks")}
+            </h3>
+            <div className="text-[24px] leading-[1.5] tracking-[-0.48px] text-fica-muted opacity-80">
+              <p>{t("Limited situational awareness increases the risk of traumatic incidents, while the lack of")}</p>
+              <p>{t("automated logs leads to extensive post-incident reporting workloads.")}</p>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
   )

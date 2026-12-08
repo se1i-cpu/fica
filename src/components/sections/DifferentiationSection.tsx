@@ -148,54 +148,56 @@ function SlideSection({ section }: { section: DeviceSection }) {
 
   return (
     <div className="relative w-full" data-name={section.name}>
-      <div className="flex flex-col gap-[18px] pr-[122px]">
-        <h3 className="text-[32px] font-semibold leading-[1.6] tracking-[-0.64px] text-fica-dark">
-          {t(section.deviceTitle)}
-        </h3>
-        <div className="max-w-[1134px] whitespace-normal text-[20px] leading-[1.6] tracking-[-0.48px] text-[#333]/80">
-          {section.deviceDescription.map((paragraph, index) => (
-            <p key={`${section.name}-desc-${index}`} className="mb-0">
-              {t(paragraph)}
-            </p>
-          ))}
+      <div className="technique-intro">
+        <div className="technique-intro-copy flex min-w-0 flex-col gap-[18px]">
+          <h3 className="text-[32px] font-semibold leading-[1.6] tracking-[-0.64px] text-fica-dark">
+            {t(section.deviceTitle)}
+          </h3>
+          <div className="max-w-[1134px] text-[20px] leading-[1.6] tracking-[-0.48px] text-[#333]/80">
+            {section.deviceDescription.map((paragraph, index) => (
+              <p key={`${section.name}-desc-${index}`} className="mb-0">
+                {t(paragraph)}
+              </p>
+            ))}
+          </div>
+        </div>
+
+        <div className="technique-controls flex items-center gap-[22px]">
+          <button
+            type="button"
+            onClick={goPrev}
+            disabled={isFirst}
+            aria-label="이전 슬라이드"
+            className={`relative grid size-[50px] place-items-center transition-opacity ${
+              isFirst ? 'cursor-default opacity-30' : 'cursor-pointer opacity-100'
+            }`}
+          >
+            <div className="absolute inset-0 size-full rounded-full bg-[#999999]" />
+            <img src={imgArrow} alt="" className="relative size-[28px] rotate-180" />
+          </button>
+          <button
+            type="button"
+            onClick={goNext}
+            disabled={isLast}
+            aria-label="다음 슬라이드"
+            className={`relative grid size-[50px] place-items-center transition-opacity ${
+              isLast ? 'cursor-default opacity-30' : 'cursor-pointer opacity-100'
+            }`}
+          >
+            <div className="absolute inset-0 size-full rounded-full bg-[#999999]" />
+            <img src={imgArrow} alt="" className="relative size-[28px]" />
+          </button>
         </div>
       </div>
 
-      <div className="absolute right-0 top-[56px] z-10 flex items-center gap-[22px]">
-        <button
-          type="button"
-          onClick={goPrev}
-          disabled={isFirst}
-          aria-label="이전 슬라이드"
-          className={`relative grid size-[50px] place-items-center transition-opacity ${
-            isFirst ? 'cursor-default opacity-30' : 'cursor-pointer opacity-100'
-          }`}
-        >
-          <div className="absolute inset-0 size-full rounded-full bg-[#999999]" />
-          <img src={imgArrow} alt="" className="relative size-[28px] rotate-180" />
-        </button>
-        <button
-          type="button"
-          onClick={goNext}
-          disabled={isLast}
-          aria-label="다음 슬라이드"
-          className={`relative grid size-[50px] place-items-center transition-opacity ${
-            isLast ? 'cursor-default opacity-30' : 'cursor-pointer opacity-100'
-          }`}
-        >
-          <div className="absolute inset-0 size-full rounded-full bg-[#999999]" />
-          <img src={imgArrow} alt="" className="relative size-[28px]" />
-        </button>
-      </div>
-
       <div
-        className="relative mt-[100px] flex w-full flex-col gap-[30px]"
+        className="technique-viewport"
         aria-live="polite"
       >
         <div
-          className="technique-track flex items-start gap-[30px] transition-transform duration-500 ease-out"
+          className="technique-track flex items-start transition-transform duration-500 ease-out"
           style={{
-            transform: `translateX(calc(-${activeIndex} * (100% + 30px)))`,
+            transform: `translateX(calc(-${activeIndex} * (100% + var(--technique-slide-gap))))`,
           }}
         >
           {section.slides.map((slide, index) => (
@@ -206,7 +208,7 @@ function SlideSection({ section }: { section: DeviceSection }) {
                 index === activeIndex ? 'opacity-100' : 'opacity-50'
               }`}
             >
-              <div className="relative h-[696px] w-[1134px] shrink-0 overflow-hidden rounded-[30px]">
+              <div className="technique-media relative shrink-0 overflow-hidden">
                 <SlideImage slide={slide} alt={t(section.deviceTitle)} />
               </div>
               <div className="flex flex-col gap-[12px]">

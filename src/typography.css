@@ -34,14 +34,9 @@
   .hero-section p { max-width: calc(576 * var(--type-unit)); }
   .branding-section > [data-name="title"] > div { font-size: calc(72 * var(--type-unit)); }
   .branding-section > [data-name="logo_area"] p { font-size: calc(96 * var(--type-unit)); }
-  .design-section [class~="md:text-[300px]"] { font-size: calc(300 * var(--type-unit)); }
   .design-section [class~="md:text-[96px]"] { font-size: calc(96 * var(--type-unit)); }
-  .service-section button span { font-size: calc(28 * var(--type-unit)); }
-  .research-section [data-name="bar"] span { font-size: max(16px, calc(20 * var(--type-unit))); }
-  .research-section > div:first-child > div { gap: calc(48 * var(--type-unit)); }
-  .research-section [data-name="bar_area"] > [data-name="title"] p { font-size: max(14px, calc(18 * var(--type-unit))); }
   .site-header .desktop-nav a { font-size: max(16px, calc(20 * var(--type-unit))); letter-spacing: -.02em; }
-  .site-footer > div:last-child p:first-child { font-size: calc(32 * var(--type-unit)); }
+  .footer-role { font-size: calc(32 * var(--type-unit)); }
   .site-footer [class~="text-[20px]"] { font-size: max(16px, calc(20 * var(--type-unit))); }
   .site-footer .text-2xl { font-size: calc(24 * var(--type-unit)); }
   .site-footer [class~="text-[58px]"] { font-size: calc(58 * var(--type-unit)); }
@@ -77,7 +72,4 @@
 
   /* Illustrations already scale as a unit; don't scale their labels twice. */
   .scaled-artwork { --type-unit: 1px; }
-  .persona-section article > div:first-child { flex-direction: row; gap: calc(24 * var(--type-unit)); }
-  .persona-section article > div:first-child > div:last-child { min-width: 0; }
-  .persona-section article [class~="size-[190px]"] { width: calc(190 * var(--type-unit)); height: calc(190 * var(--type-unit)); }
 }

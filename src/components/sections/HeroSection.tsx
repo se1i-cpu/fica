@@ -1,5 +1,3 @@
-import imgHero from '../../assets/exported/a61c47915919955c5ca0c1b02c259b04049da27f.png'
-import imgLogo from '../../assets/exported/212bb36dfbbdddd474202b2c63e5c29135d880de.svg'
 import iconMockup from '../../../public/img/fica_mockup.png'
 import logo from '../../../public/img/logo.png'
 import type { Language } from '../../App'
@@ -27,22 +25,22 @@ export default function HeroSection({ lang }: HeroSectionProps) {
   const copy = heroCopy[lang]
 
   return (
-    <section className="hero-section relative min-h-[1450px] w-full overflow-hidden bg-fica-hero pt-[74px]">
+    <section className="hero-section relative w-full overflow-hidden bg-fica-hero">
       <img
         src={iconMockup}
         alt=""
-        className="absolute inset-0 size-full object-cover"
+        className="hero-image absolute inset-0 size-full object-cover"
       />
-      <div className="relative z-10 pt-28 page-gutter">
+      <div className="hero-copy relative z-10 page-gutter">
         <div className="flex items-center gap-9">
-          <div className="flex size-[108px] items-center justify-center rounded-[18px] ">
-            <img src={logo} alt=""  />
+          <div className="flex size-[108px] shrink-0 items-center justify-center rounded-[18px]">
+            <img src={logo} alt="" />
           </div>
           <h1 className="font-[family-name:var(--font-clash)] text-7xl font-medium leading-[1.4] text-fica-yellow md:text-[119px]">
             FICA
           </h1>
         </div>
-        <p className="mt-1 max-w-xl text-2xl font-semibold leading-[1.35] tracking-[-0.24px] text-fica-text/50">
+        <p className="mt-1 max-w-xl text-[20px] font-semibold leading-[1.35] tracking-[-0.24px] text-white/70">
           {copy.title}
           <br />
           {copy.subtitle}
