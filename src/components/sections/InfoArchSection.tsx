@@ -1,7 +1,7 @@
 import ia from '../../../public/img/IA.png'
 export default function InfoArchSection() {
   return (
-    <section className="w-full bg-white px-6 pt-[130px] pb-[130px] md:px-[200px]">
+    <section className="architecture-section w-full bg-white pt-[130px] pb-[130px] page-gutter">
       <p className="mb-[120px] font-[family-name:var(--font-clash)] text-[28px] font-semibold text-fica-dark">
         Information Architecture
       </p>

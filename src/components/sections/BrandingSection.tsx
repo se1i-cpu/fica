@@ -1,3 +1,4 @@
+import { useSectionCopy } from '../../locales/useSectionCopy'
 import imgEllipse72 from '../../assets/exported/e264502bd592ceae2195b5ad5167a6dd35c6b3b2.svg'
 import imgLogo from '../../assets/exported/b79e3ac39361b63901ade5e581b96326761695b8.svg'
 import imgPackaging from '../../assets/exported/98e4be5b10de5017ca6b25103d48a0a2f6544bb3.png'
@@ -9,15 +10,16 @@ import ficaIcon from '../../../public/img/icon_mockup.png'
 
 
 export default function BrandingSection() {
+  const t = useSectionCopy("BrandingSection")
   return (
     <section
       id="design"
-      className="relative w-full overflow-hidden bg-fica-black min-h-[2022px]"
+      className="branding-section relative w-full overflow-hidden bg-fica-black min-h-[2022px]"
       data-name="section10"
     >
       {/* title — top 286px, gap 70px, px 200 */}
       <div
-        className="absolute left-0 right-0 top-[286px] flex flex-col gap-[70px] px-6 md:px-[200px]"
+        className="absolute left-0 right-0 top-[286px] flex flex-col gap-[70px] page-gutter"
         data-name="title"
       >
         <p className="font-[family-name:var(--font-clash)] text-[30px] font-semibold leading-[1.5] text-fica-yellow">
@@ -82,11 +84,11 @@ export default function BrandingSection() {
 
       {/* p — top 1578, right aligned, w 745 */}
       <div
-        className="absolute left-0 right-0 top-[1578px] flex justify-end px-6 py-[10px] md:px-[200px]"
+        className="absolute left-0 right-0 top-[1578px] flex justify-end py-[10px] page-gutter"
         data-name="p"
       >
         <p className="w-full max-w-[745px] text-[24px] leading-[1.6] tracking-[-0.48px] text-[#999999]">
-          FICA, derived from FireFighter and Care, is an AI partner designed to support firefighters from emergency response to recovery. By connecting critical information into a single ecosystem, it enhances decision-making, safety, and operational efficiency.
+          {t("FICA, derived from FireFighter and Care, is an AI partner designed to support firefighters from emergency response to recovery. By connecting critical information into a single ecosystem, it enhances decision-making, safety, and operational efficiency.")}
         </p>
       </div>
     </section>

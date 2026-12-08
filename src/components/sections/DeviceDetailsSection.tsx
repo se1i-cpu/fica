@@ -1,3 +1,4 @@
+import { useSectionCopy } from '../../locales/useSectionCopy'
 import imgCircleArrow from '../../assets/exported/32e0785c05111f0ff8b08b72ce653e156adcebf6.svg'
 import imgCircleMask2 from '../../assets/exported/6e0f95226adfa202ae6afe3f638bf9518aa28d8a.svg'
 import imgCircleMask3 from '../../assets/exported/f3a390f04f617663f5b41cd6cb6113414d570e5f.svg'
@@ -187,9 +188,10 @@ function FeatureText({
 }
 
 export default function DeviceDetailsSection() {
+  const t = useSectionCopy("DeviceDetailsSection")
   return (
     <section
-      className="relative w-full overflow-hidden bg-[#1c1c1c] min-h-[9441px]"
+      className="details-section relative w-full overflow-hidden bg-[#1c1c1c] min-h-[9441px]"
       data-name="section15"
     >
       <CircleDivider top={1280} />
@@ -197,18 +199,18 @@ export default function DeviceDetailsSection() {
 
       {/* 전술 로봇 — title top 258 */}
       <div
-        className="absolute left-0 right-0 top-[258px] px-6 md:px-[200px]"
+        data-layout="robot-title" className="absolute left-0 right-0 top-[258px] page-gutter"
         data-name="title"
       >
-        <SectionHeading badge="Tactical Robot" titleClassName="max-w-[720px]">
-          <p className="mb-0">Visualizing Hidden Hazards </p>
-          <p className="mb-0">for Safer Operations</p>
+        <SectionHeading badge={t("Tactical Robot")} titleClassName="max-w-[720px]">
+          <p className="mb-0">{t("Visualizing Hidden Hazards")} </p>
+          <p className="mb-0">{t("for Safer Operations")}</p>
         </SectionHeading>
       </div>
 
       {/* image 133 — left 200, top 614, 909×653, horizontal flip */}
       <div
-        className="absolute left-6 top-[614px] h-[653px] w-[909px] max-w-[calc(100%-48px)] overflow-hidden rounded-[20px] md:left-[200px] md:max-w-none"
+        data-layout="robot-media" className="absolute left-6 top-[614px] h-[653px] w-[909px] max-w-[calc(100%-48px)] overflow-hidden rounded-[20px] md:left-[200px] md:max-w-none"
         data-name="image 133"
       >
         <div className="-scale-x-100 size-full">
@@ -224,31 +226,31 @@ export default function DeviceDetailsSection() {
 
       {/* 전술 로봇 선출동 — top 1024, right aligned w 623 */}
       <div
-        className="absolute left-0 right-0 top-[1024px] flex justify-end px-6 md:px-[200px]"
+        data-layout="robot-copy" className="absolute left-0 right-0 top-[1024px] flex justify-end page-gutter"
         data-name="title"
       >
         <FeatureText
           className="w-full max-w-[623px]"
-          title="Safer Operations Through Advanced Reconnaissance"
-          description="Before firefighters enter the scene, the tactical robot gathers critical environmental data through integrated sensors and real-time 3D mapping. Fire sources, toxic gas levels, and victim locations are transformed into actionable intelligence, enabling faster and safer operational decisions."
+          title={t("Safer Operations Through Advanced Reconnaissance")}
+          description={t("Before firefighters enter the scene, the tactical robot gathers critical environmental data through integrated sensors and real-time 3D mapping. Fire sources, toxic gas levels, and victim locations are transformed into actionable intelligence, enabling faster and safer operational decisions.")}
         />
       </div>
 
       {/* 로봇 실시간 스트리밍 — top 1808 */}
       <div
         id="robot-streaming"
-        className="absolute left-0 right-0 top-[1808px] scroll-mt-24 px-6 md:px-[200px]"
+        data-layout="thermal-title" className="absolute left-0 right-0 top-[1808px] scroll-mt-24 page-gutter"
         data-name="title"
       >
-        <SectionHeading badge="Robot-streaming" titleClassName="max-w-[720px]">
-          <p className="mb-0">See the Scene Before Entry</p>
-          <p className="mb-0">for Safer Operations</p>
+        <SectionHeading badge={t("Robot-streaming")} titleClassName="max-w-[720px]">
+          <p className="mb-0">{t("See the Scene Before Entry")}</p>
+          <p className="mb-0">{t("for Safer Operations")}</p>
         </SectionHeading>
       </div>
 
       {/* img — top 2111, gap 20, two columns 459px */}
       <div
-        className="absolute left-6 top-[2111px] flex gap-5 md:left-[200px]"
+        data-layout="thermal-media" className="absolute left-6 top-[2111px] flex gap-5 md:left-[200px]"
         data-name="img"
       >
         <div className="flex w-[459px] max-w-[calc(50vw-36px)] flex-col gap-5 items-end" data-name="img1">
@@ -279,12 +281,12 @@ export default function DeviceDetailsSection() {
 
       {/* 열화상 모드 전환 — left 1360, top 2371, w 356 */}
       <div
-        className="absolute left-6 top-[2300px] hidden w-[356px] md:block md:left-[1360px]"
+        data-layout="thermal-copy" className="absolute left-6 top-[2300px] hidden w-[356px] md:block md:left-[1360px]"
         data-name="title"
       >
         <FeatureText
-          title="Thermal Vision Switching"
-          description="Through remote tablet control, the camera can instantly switch between standard visual imaging and uncooled infrared thermal imaging, allowing firefighters to identify heat sources and hidden hazards in real time."
+          title={t("Thermal Vision Switching")}
+          description={t("Through remote tablet control, the camera can instantly switch between standard visual imaging and uncooled infrared thermal imaging, allowing firefighters to identify heat sources and hidden hazards in real time.")}
         />
       </div>
 
@@ -301,7 +303,7 @@ export default function DeviceDetailsSection() {
 
       {/* image 453 — left 200, top 2628, 1262×773 */}
       <div
-        className="absolute left-6 top-[2628px] h-[773px] w-[1262px] max-w-[calc(100%-48px)] overflow-hidden rounded-[30px] md:left-[200px] md:max-w-none"
+        data-layout="map-media" className="absolute left-6 top-[2628px] h-[773px] w-[1262px] max-w-[calc(100%-48px)] overflow-hidden rounded-[30px] md:left-[200px] md:max-w-none"
         data-name="image 453"
       >
         <img src={imgTacticalMap} alt="전술 지도" className="size-full object-cover" />
@@ -320,30 +322,30 @@ export default function DeviceDetailsSection() {
 
       {/* 시스템 안정성 — left 200, top 3482, w 739 */}
       <div
-        className="absolute left-6 top-[3482px] w-full max-w-[739px] md:left-[200px]"
+        data-layout="reliability-copy" className="absolute left-6 top-[3482px] w-full max-w-[739px] md:left-[200px]"
         data-name="title"
       >
         <FeatureText
-          title="System Reliability & Offline Operation"
+          title={t("System Reliability & Offline Operation")}
           titleClassName="max-w-[612px]"
-          description="A disaster-grade wireless mesh network ensures stable communication in unpredictable environments. When necessary, commanders can activate a remote manual override system to maintain operational control during critical situations."
+          description={t("A disaster-grade wireless mesh network ensures stable communication in unpredictable environments. When necessary, commanders can activate a remote manual override system to maintain operational control during critical situations.")}
         />
       </div>
 
       {/* 통합 전술 지도 — top 3901 */}
       <div
-        className="absolute left-0 right-0 top-[3901px] px-6 md:px-[200px]"
+        data-layout="map-title" className="absolute left-0 right-0 top-[3901px] page-gutter"
         data-name="title"
       >
-        <SectionHeading badge="Integrated Tactical Map">
-          <p className="mb-0">Visualizing Complex Indoor Environments</p>
-          <p className="mb-0">to Locate Victims and Hazards</p>
+        <SectionHeading badge={t("Integrated Tactical Map")}>
+          <p className="mb-0">{t("Visualizing Complex Indoor Environments")}</p>
+          <p className="mb-0">{t("to Locate Victims and Hazards")}</p>
         </SectionHeading>
       </div>
 
       {/* image 462 — left 198, top 4206, 1000×612 */}
       <div
-        className="absolute left-6 top-[4206px] h-[612px] w-[1000px] max-w-[calc(100%-48px)] overflow-hidden rounded-[30px] md:left-[198px] md:max-w-none"
+        data-layout="tactical-media" className="absolute left-6 top-[4206px] h-[612px] w-[1000px] max-w-[calc(100%-48px)] overflow-hidden rounded-[30px] md:left-[198px] md:max-w-none"
         data-name="image 462"
       >
         <video
@@ -358,12 +360,12 @@ export default function DeviceDetailsSection() {
 
       {/* 오프라인 맵 다운로드 — left 1358, top 4231, w 359 */}
       <div
-        className="absolute left-6 top-[4231px] hidden w-[359px] md:block md:left-[1358px]"
+        data-layout="offline-copy" className="absolute left-6 top-[4231px] hidden w-[359px] md:block md:left-[1358px]"
         data-name="title"
       >
         <FeatureText
-          title="Offline Map Download"
-          description="Using local data preset technology, tactical maps are securely stored on the device, allowing firefighters to access critical spatial information even when network connectivity is unavailable."
+          title={t("Offline Map Download")}
+          description={t("Using local data preset technology, tactical maps are securely stored on the device, allowing firefighters to access critical spatial information even when network connectivity is unavailable.")}
         />
       </div>
 
@@ -376,12 +378,12 @@ export default function DeviceDetailsSection() {
 
       {/* 요구조자 현황 — left 1358, top 4549, w 359 */}
       <div
-        className="absolute left-6 top-[4549px] hidden w-[359px] md:block md:left-[1358px]"
+        data-layout="rescue-copy" className="absolute left-6 top-[4549px] hidden w-[359px] md:block md:left-[1358px]"
         data-name="title"
       >
         <FeatureText
-          title="Victim Monitoring"
-          description="AI-powered computer vision identifies victim locations and occupancy data in real time, enabling faster and more effective rescue operations.  "
+          title={t("Victim Monitoring")}
+          description={t("AI-powered computer vision identifies victim locations and occupancy data in real time, enabling faster and more effective rescue operations.  ")}
         />
       </div>
 
@@ -395,18 +397,17 @@ export default function DeviceDetailsSection() {
       {/* 전술 고글 — top 5546 */}
       <div
         id="tactical-goggles"
-        className="absolute left-0 right-0 top-[5546px] scroll-mt-24 px-6 md:px-[200px]"
+        data-layout="goggles-title" className="absolute left-0 right-0 top-[5546px] scroll-mt-24 page-gutter"
         data-name="title"
       >
-        <SectionHeading badge="Tactical Goggles" titleClassName="max-w-[651px]">
-          <p className="mb-0">Making Invisible Risks Visible
-for Faster Response</p>
+        <SectionHeading badge={t("Tactical Goggles")} titleClassName="max-w-[651px]">
+          <p className="mb-0">{t("Making Invisible Risks Visible for Faster Response")}</p>
         </SectionHeading>
       </div>
 
       {/* img — left 974, top 5834, 745×411 */}
       <div
-        className="absolute left-6 top-[5834px] h-[411px] w-[745px] max-w-[calc(100%-48px)] overflow-hidden rounded-[20px] md:left-[974px] md:max-w-none"
+        data-layout="goggles-image" className="absolute left-6 top-[5834px] h-[411px] w-[745px] max-w-[calc(100%-48px)] overflow-hidden rounded-[20px] md:left-[974px] md:max-w-none"
         data-name="img"
       >
         <img src={imgGogglesMain} alt="전술 고글 화면" className="size-full object-cover" />
@@ -414,7 +415,7 @@ for Faster Response</p>
 
       {/* 고글 영상 1 — left 201, top 6208, 742×417 */}
       <div
-        className="absolute left-6 top-[6208px] h-[417px] w-[742px] max-w-[calc(100%-48px)] overflow-hidden rounded-[20px] md:left-[201px] md:max-w-none"
+        data-layout="goggles-video" className="absolute left-6 top-[6208px] h-[417px] w-[742px] max-w-[calc(100%-48px)] overflow-hidden rounded-[20px] md:left-[201px] md:max-w-none"
         data-name="고글 영상 1"
       >
         <video
@@ -429,35 +430,35 @@ for Faster Response</p>
 
       {/* 전술 지도 데이터… — left 1108, top 6557, w 611 */}
       <div
-        className="absolute left-6 top-[6557px] w-full max-w-[616px] md:left-[1108px]"
+        data-layout="goggles-copy" className="absolute left-6 top-[6557px] w-full max-w-[616px] md:left-[1108px]"
         data-name="title"
       >
         <FeatureText
           title={
             <>
-              <p className="mb-0">Tactical AR Navigation </p>
-              <p className="mb-0">Powered by Spatial Intelligence</p>
+              <p className="mb-0">{t("Tactical AR Navigation")} </p>
+              <p className="mb-0">{t("Powered by Spatial Intelligence")}</p>
             </>
           }
-          description="Spatial data collected by the reconnaissance robot is transformed into real-time AR guidance and HUD overlays, delivering critical navigation and hazard information directly within the firefighter's field of view."
+          description={t("Spatial data collected by the reconnaissance robot is transformed into real-time AR guidance and HUD overlays, delivering critical navigation and hazard information directly within the firefighter's field of view.")}
           descriptionClassName="max-w-[616px]"
         />
       </div>
 
       {/* 출동 배정 — top 7057 */}
       <div
-        className="absolute left-0 right-0 top-[7057px] px-6 md:px-[200px]"
+        data-layout="dispatch-title" className="absolute left-0 right-0 top-[7057px] page-gutter"
         data-name="title"
       >
-        <SectionHeading badge="Dispatch Assignment" titleClassName="max-w-[706px]">
-          <p className="mb-0">Assigning the Right Firefighter</p>
-          <p className="mb-0">Through Data-Driven Matching</p>
+        <SectionHeading badge={t("Dispatch Assignment")} titleClassName="max-w-[706px]">
+          <p className="mb-0">{t("Assigning the Right Firefighter")}</p>
+          <p className="mb-0">{t("Through Data-Driven Matching")}</p>
         </SectionHeading>
       </div>
 
       {/* image 464 — left 720, top 7377, 1002×614 */}
       <div
-        className="absolute left-1/2 top-[7377px] h-[614px] w-[1002px] max-w-[calc(100%-48px)] -translate-x-1/2 overflow-hidden rounded-[30px] md:left-[calc(50%+259px)] md:max-w-none"
+        data-layout="dispatch-media" className="absolute left-1/2 top-[7377px] h-[614px] w-[1002px] max-w-[calc(100%-48px)] -translate-x-1/2 overflow-hidden rounded-[30px] md:left-[calc(50%+259px)] md:max-w-none"
         data-name="image 464"
       >
         <img src={imgDispatch} alt="출동 배정 화면" className="size-full object-cover" />
@@ -465,12 +466,12 @@ for Faster Response</p>
 
       {/* 맞춤형 출동 배정 — left 200, top 7701, w 360 */}
       <div
-        className="absolute left-6 top-[7675px] w-full max-w-[360px] md:left-[200px]"
+        data-layout="dispatch-copy" className="absolute left-6 top-[7675px] w-full max-w-[360px] md:left-[200px]"
         data-name="title"
       >
         <FeatureText
-          title="Intelligent Dispatch Assignment System"
-          description="Real-time biometric data is analyzed to generate automated assignment scores for each firefighter. Personnel with unstable physiological conditions are automatically excluded from deployment recommendations, ensuring optimal crew readiness and operational safety."
+          title={t("Intelligent Dispatch Assignment System")}
+          description={t("Real-time biometric data is analyzed to generate automated assignment scores for each firefighter. Personnel with unstable physiological conditions are automatically excluded from deployment recommendations, ensuring optimal crew readiness and operational safety.")}
         />
       </div>
 
@@ -487,18 +488,18 @@ for Faster Response</p>
 
       {/* 바이탈 현황판 — top 8278 */}
       <div
-        className="absolute left-0 right-0 top-[8278px] px-6 md:px-[200px]"
+        data-layout="vital-title" className="absolute left-0 right-0 top-[8278px] page-gutter"
         data-name="title"
       >
-        <SectionHeading badge="Vital Status" titleClassName="max-w-[751px]">
-          <p className="mb-0">Analyzing Vital Data in Real Time</p>
-          <p className="mb-0">to Support Safer Operations</p>
+        <SectionHeading badge={t("Vital Status")} titleClassName="max-w-[751px]">
+          <p className="mb-0">{t("Analyzing Vital Data in Real Time")}</p>
+          <p className="mb-0">{t("to Support Safer Operations")}</p>
         </SectionHeading>
       </div>
 
       {/* image 463 — left 200, top 8551, 1003×614 */}
       <div
-        className="absolute left-6 top-[8551px] h-[614px] w-[1003px] max-w-[calc(100%-48px)] overflow-hidden rounded-[30px] md:left-[200px] md:max-w-none"
+        data-layout="vital-media" className="absolute left-6 top-[8551px] h-[614px] w-[1003px] max-w-[calc(100%-48px)] overflow-hidden rounded-[30px] md:left-[200px] md:max-w-none"
         data-name="image 463"
       >
         <video
@@ -513,18 +514,18 @@ for Faster Response</p>
 
       {/* 바이탈 관제 — left 1362, top 8650, w 360 */}
       <div
-        className="absolute left-6 top-[8650px] hidden w-[360px] md:block md:left-[1362px]"
+        data-layout="vital-copy" className="absolute left-6 top-[8650px] hidden w-[360px] md:block md:left-[1362px]"
         data-name="title"
       >
         <FeatureText
           title={
             <>
-              Vital Monitoring
+              {t("Vital Monitoring")}
               <br />
-              & Crew Rotation Alerts
+              {t("& Crew Rotation Alerts")}
             </>
           }
-          description="Predictive heat-stress algorithms continuously analyze real-time biometric data. When vital indicators reach critical thresholds, instant visual alerts support timely crew rotation and safer field operations."
+          description={t("Predictive heat-stress algorithms continuously analyze real-time biometric data. When vital indicators reach critical thresholds, instant visual alerts support timely crew rotation and safer field operations.")}
         />
       </div>
 

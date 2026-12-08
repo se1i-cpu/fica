@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { designSystemIcons, type DesignSystemIconName } from '../../assets/design-system-icons/icons'
 import ColorizableSvg from '../ui/ColorizableSvg'
+import SectionBadge from '../ui/SectionBadge'
 
 function IconBox({ size, children }: { size: string; children: ReactNode }) {
   return (
@@ -41,12 +42,7 @@ export default function DesignSystemIconGrid() {
       className="relative mt-[257px] flex w-full flex-col items-start gap-[70px]"
       data-name="icon"
     >
-      <div className="relative flex shrink-0 items-center justify-center rounded-[999px] bg-[#666] px-[24px] py-[6px]">
-        <p className="shrink-0 whitespace-nowrap text-[20px] font-bold leading-[1.5] tracking-[-0.4px] text-[#0b0b0b]">
-          Icons
-        </p>
-      </div>
-
+      <SectionBadge>Icons</SectionBadge>
       <div className="w-full overflow-x-auto md:overflow-visible">
         <div
           className="relative flex w-full min-w-[1520px] shrink-0 items-start justify-between md:min-w-0"

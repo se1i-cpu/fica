@@ -1,3 +1,5 @@
+import { useSectionCopy } from '../../locales/useSectionCopy'
+import ScaledArtwork from '../ui/ScaledArtwork'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 
 
@@ -81,6 +83,7 @@ function HorizontalDashedArrow() {
 }
 
 function DonutChart() {
+  const t = useSectionCopy("SolutionsSection")
   return (
     <div
       className="relative mb-[-118px] size-[351px] shrink-0 z-[2]"
@@ -136,7 +139,7 @@ function DonutChart() {
             63.1%
           </p>
           <p className="whitespace-nowrap text-[16px] font-medium leading-[1.2] tracking-[-0.32px] text-[#eae9e9]">
-            Disconnected <br /> Support System
+            {t("Disconnected")} <br /> {t("Support System")}
           </p>
         </div>
       </div>
@@ -145,27 +148,28 @@ function DonutChart() {
         <p className="font-[family-name:var(--font-clash)] text-[20px] font-semibold leading-[1.41] tracking-[-0.4px]">
           33.8%
         </p>
-        <p className="text-[16px] leading-[1.41] tracking-[-0.32px]">Fear of Stigma</p>
+        <p className="text-[16px] leading-[1.41] tracking-[-0.32px]">{t("Fear of Stigma")}</p>
       </div>
 
       <div className="absolute left-[298.5px] top-[99px] -translate-x-1/2 whitespace-nowrap text-center text-[#121212]">
         <p className="font-[family-name:var(--font-clash)] text-[20px] font-semibold leading-[1.41] tracking-[-0.4px]">
           39.3%
         </p>
-        <p className="text-[16px] leading-[1.41] tracking-[-0.32px]">Accessibility</p>
+        <p className="text-[16px] leading-[1.41] tracking-[-0.32px]">{t("Accessibility")}</p>
       </div>
     </div>
   )
 }
 
 function PieChart() {
+  const t = useSectionCopy("SolutionsSection")
   return (
     <div
       className="relative mb-[-118px] h-[350px] w-[463px] shrink-0 z-[2]"
       data-name="graph_area"
     >
       <p className="absolute left-[-42px] top-[300.5px] -translate-y-1/2 whitespace-nowrap text-[18px] leading-[1.6] tracking-[-0.36px] text-[#999]">
-        64% of Firefighters
+        {t("64% of Firefighters")}
       </p>
 
       <HorizontalDashedArrow />
@@ -194,8 +198,8 @@ function PieChart() {
           70%
         </p>
         <div className="text-[16px] leading-[1.25] tracking-[-0.32px]">
-          <p className="mb-0">Administrative Work</p>
-          <p>& Sleep Deprivation</p>
+          <p className="mb-0">{t("Administrative Work")}</p>
+          <p>{t("& Sleep Deprivation")}</p>
         </div>
       </div>
     </div>
@@ -229,6 +233,7 @@ function SolutionCard({
 }
 
 export default function SolutionsSection() {
+  const t = useSectionCopy("SolutionsSection")
   const [isArrowVisible, setIsArrowVisible] = useState(false)
   const [isArticleVisible, setIsArticleVisible] = useState(false)
   const arrowContainerRef = useRef<HTMLDivElement>(null)
@@ -259,46 +264,46 @@ export default function SolutionsSection() {
   }, [])
 
   return (
-    <section className="relative w-full bg-fica-black" data-name="section7_2">
+    <section className="solutions-section relative w-full bg-fica-black" data-name="section7_2">
       <div className="mx-auto flex w-full max-w-[1920px] flex-col items-center gap-[24px] pt-[150px]">
         <div className="flex w-full flex-col items-center">
-          <div className="mb-[-16px] flex w-full flex-col items-end gap-[17px] px-6 md:px-[200px]">
+          <div className="mb-[-16px] flex w-full flex-col items-end gap-[17px] page-gutter">
             <div className="flex w-full flex-wrap items-end justify-center gap-[30px] lg:flex-nowrap lg:justify-start">
               <div className="flex w-full max-w-[745px] flex-col items-end isolate lg:w-[745px]">
-                <DonutChart />
+                <ScaledArtwork width={351} height={351}><DonutChart /></ScaledArtwork>
                 <SolutionCard
                   number="01"
                   title={
                     <>
-                      Barriers to Mental Health Support:
+                      {t("Barriers to Mental Health Support:")}
                       <br />
-                      Stigma & Accessibility
+                      {t("Stigma & Accessibility")}
                     </>
                   }
-                  description="Concerns about stigma and limited accessibility leave 63.1% of firefighters underserved, creating barriers to meaningful recovery and psychological support."
+                  description={t("Concerns about stigma and limited accessibility leave 63.1% of firefighters underserved, creating barriers to meaningful recovery and psychological support.")}
                   contentWidth="w-[500px] max-w-[calc(100%-48px)]"
                 />
               </div>
 
               <div className="flex w-full max-w-[745px] flex-col items-end isolate lg:w-[745px]">
-                <PieChart />
+                <ScaledArtwork width={510} height={350}><div className="ml-[47px]"><PieChart /></div></ScaledArtwork>
                 <SolutionCard
                   number="02"
                   title={
                     <>
-                    Administrative Burden as a 
+                    {t("Administrative Burden as a")}
                     <br />
-                    Major Stress Factor
+                    {t("Major Stress Factor")}
                     </>
                   }
-                  description="For 64% of firefighters, extensive reporting requirements and sleep deprivation are major contributors to stress. Post-incident administrative workloads continue to hinder recovery and overall well-being."
+                  description={t("For 64% of firefighters, extensive reporting requirements and sleep deprivation are major contributors to stress. Post-incident administrative workloads continue to hinder recovery and overall well-being.")}
                   contentWidth="w-[679px] max-w-[calc(100%-48px)]"
                 />
               </div>
             </div>
 
             <p className="w-full text-right text-[16px] font-medium leading-[1.5] tracking-[-0.32px] text-[#666666]">
-              Source: 2023 Firefighters' Mental Health Survey
+              {t("Source: 2023 Firefighters' Mental Health Survey")}
             </p>
           </div>
 
@@ -312,7 +317,7 @@ export default function SolutionsSection() {
           </div>
         </div>
 
-        <div className="w-full px-6 md:px-[200px]">
+        <div className="w-full page-gutter">
           <article
             ref={articleRef}
             className={`relative h-[262px] w-full rounded-[30px] bg-[#141414] transition-all duration-1000 ease-out ${
@@ -321,14 +326,14 @@ export default function SolutionsSection() {
           >
             <div className="absolute left-1/2 top-[calc(50%+0.5px)] flex w-full max-w-[1120px] -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-[28px] px-6 text-center">
               <h3 className="w-full whitespace-nowrap text-[32px] font-bold leading-[1.4] tracking-[-0.64px] text-fica-yellow">
-                Information Gaps Lead to Stress and Administrative Bottlenecks
+                {t("Information Gaps Lead to Stress and Administrative Bottlenecks")}
               </h3>
               <div className="w-max text-[24px] leading-[1.5] tracking-[-0.48px] text-fica-muted opacity-80">
                 <p className="mb-0">
-                  Limited situational awareness increases the risk of traumatic incidents, while the lack of 
+                  {t("Limited situational awareness increases the risk of traumatic incidents, while the lack of")}
                 </p>
                 <p className="whitespace-nowrap">
-                  automated logs leads to extensive post-incident reporting workloads.
+                  {t("automated logs leads to extensive post-incident reporting workloads.")}
                 </p>
               </div>
             </div>

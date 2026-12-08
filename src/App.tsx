@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react'
+import { LanguageContext } from './locales/LanguageContext'
 import Header from './components/layout/Header'
 import Footer from './components/layout/Footer'
 import TopButton from './components/layout/TopButton'
@@ -21,17 +23,26 @@ import SmartAdminSection from './components/sections/SmartAdminSection'
 import CTASection from './components/sections/CTASection'
 import GallerySection from './components/sections/GallerySection'
 
+export type Language = 'ko' | 'en' | 'ja'
+
 function App() {
+  const [lang, setLang] = useState<Language>('ko')
+
+  useEffect(() => {
+    document.documentElement.lang = lang
+  }, [lang])
+
   return (
-    <div className="min-h-screen w-full overflow-x-hidden bg-fica-black">
-      <Header />
+    <LanguageContext.Provider value={lang}>
+    <div className="min-h-screen w-full overflow-x-hidden bg-fica-black" lang={lang}>
+      <Header lang={lang} setLang={setLang} />
       <main className="w-full">
-        <HeroSection />
-        <FirefighterSection />
-        <OverviewSection />
-        <StatsSection />
-        <DevicesSection />
-        <DeskResearchSection />
+        <HeroSection lang={lang} />
+        <FirefighterSection lang={lang} />
+        <OverviewSection lang={lang} />
+        <StatsSection lang={lang} />
+        <DevicesSection lang={lang} />
+        <DeskResearchSection lang={lang} />
         <PainPointsSection />
         <SolutionsSection />
         <PersonaSection />
@@ -49,6 +60,7 @@ function App() {
       <Footer />
       <TopButton />
     </div>
+    </LanguageContext.Provider>
   )
 }
 

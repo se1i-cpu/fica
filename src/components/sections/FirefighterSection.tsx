@@ -1,7 +1,13 @@
 import { useRef } from 'react'
+import type { Language } from '../../App'
 
-export default function FirefighterSection() {
+type FirefighterSectionProps = {
+  lang: Language
+}
+
+export default function FirefighterSection({ lang }: FirefighterSectionProps) {
   const videoRef = useRef<HTMLVideoElement>(null)
+  const videoSrc = lang === 'ko' ? '/videos/section2-1.mp4#t=0.001' : '/videos/section2-3.mp4#t=0.001'
 
   const handleVideoClick = () => {
     const video = videoRef.current
@@ -28,7 +34,7 @@ export default function FirefighterSection() {
           onClick={handleVideoClick}
           aria-label="소방관 영상 — 클릭하여 재생 또는 일시정지"
         >
-          <source src="/videos/section2-3.mp4#t=0.001" type="video/mp4" />
+          <source src={videoSrc} type="video/mp4" />
         </video>
       </div>
     </section>

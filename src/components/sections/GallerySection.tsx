@@ -7,7 +7,7 @@ import final from '../../../public/img/final.png'
 export default function GallerySection() {
   return (
     <section
-      className="relative w-full  min-h-[1250px]"
+      className="gallery-section relative w-full  min-h-[1250px]"
       data-name="section18"
     >
       {/* image 589 — full bleed, aspect 3840/2494, vertically centered */}

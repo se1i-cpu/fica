@@ -1,0 +1,83 @@
+/*
+ * Desktop typography follows the content, not the viewport:
+ * 1920 - 2×200 = 1520px; 1280 - 2×48 = 1184px (77.9%).
+ * Preserve the existing typefaces, weights and unitless line heights.
+ * Tablet/mobile keep the readable sizes defined in responsive.css.
+ */
+@media (min-width: 1280px) {
+  :root {
+    --type-unit: clamp(.778947px, calc((100vw - 2 * var(--page-gutter)) / 1520), 1px);
+  }
+
+  main [class~="text-[16px]"], main .text-base { font-size: 16px; }
+  main [class~="text-[18px]"], main .text-lg { font-size: max(16px, calc(18 * var(--type-unit))); }
+  main [class~="text-[20px]"], main .text-xl { font-size: max(16px, calc(20 * var(--type-unit))); }
+  main [class~="text-[24px]"], main .text-2xl { font-size: calc(24 * var(--type-unit)); }
+  main [class~="text-[28px]"] { font-size: calc(28 * var(--type-unit)); }
+  main [class~="text-[30px]"] { font-size: calc(30 * var(--type-unit)); }
+  main [class~="text-[32px]"] { font-size: calc(32 * var(--type-unit)); }
+  main [class~="text-[38px]"] { font-size: calc(38 * var(--type-unit)); }
+  main [class~="text-[40px]"] { font-size: calc(40 * var(--type-unit)); }
+  main [class~="text-[50px]"] { font-size: calc(50 * var(--type-unit)); }
+  main [class~="text-[80px]"] { font-size: calc(80 * var(--type-unit)); }
+
+  /* Match the original desktop breakpoint precedence. */
+  main [class~="md:text-[20px]"] { font-size: max(16px, calc(20 * var(--type-unit))); }
+  main [class~="md:text-[24px]"] { font-size: calc(24 * var(--type-unit)); }
+  main [class~="md:text-[40px]"] { font-size: calc(40 * var(--type-unit)); }
+  main [class~="md:text-[48px]"] { font-size: calc(48 * var(--type-unit)); }
+  main [class~="md:text-[50px]"] { font-size: calc(50 * var(--type-unit)); }
+
+  .hero-section h1 { font-size: calc(119 * var(--type-unit)); }
+  .hero-section > div > div { gap: calc(36 * var(--type-unit)); }
+  .hero-section > div > div > div { width: calc(108 * var(--type-unit)); height: calc(108 * var(--type-unit)); }
+  .hero-section p { max-width: calc(576 * var(--type-unit)); }
+  .branding-section > [data-name="title"] > div { font-size: calc(72 * var(--type-unit)); }
+  .branding-section > [data-name="logo_area"] p { font-size: calc(96 * var(--type-unit)); }
+  .design-section [class~="md:text-[300px]"] { font-size: calc(300 * var(--type-unit)); }
+  .design-section [class~="md:text-[96px]"] { font-size: calc(96 * var(--type-unit)); }
+  .service-section button span { font-size: calc(28 * var(--type-unit)); }
+  .research-section [data-name="bar"] span { font-size: max(16px, calc(20 * var(--type-unit))); }
+  .research-section > div:first-child > div { gap: calc(48 * var(--type-unit)); }
+  .research-section [data-name="bar_area"] > [data-name="title"] p { font-size: max(14px, calc(18 * var(--type-unit))); }
+  .site-header .desktop-nav a { font-size: max(16px, calc(20 * var(--type-unit))); letter-spacing: -.02em; }
+  .site-footer > div:last-child p:first-child { font-size: calc(32 * var(--type-unit)); }
+  .site-footer [class~="text-[20px]"] { font-size: max(16px, calc(20 * var(--type-unit))); }
+  .site-footer .text-2xl { font-size: calc(24 * var(--type-unit)); }
+  .site-footer [class~="text-[58px]"] { font-size: calc(58 * var(--type-unit)); }
+
+  /* Fixed-pixel tracking must shrink with the letters as well. */
+  :is(main, .site-footer) [class~="tracking-[-0.24px]"] { letter-spacing: calc(-.24 * var(--type-unit)); }
+  :is(main, .site-footer) [class~="tracking-[-0.32px]"] { letter-spacing: calc(-.32 * var(--type-unit)); }
+  :is(main, .site-footer) [class~="tracking-[-0.36px]"] { letter-spacing: calc(-.36 * var(--type-unit)); }
+  :is(main, .site-footer) [class~="tracking-[-0.4px]"] { letter-spacing: calc(-.4 * var(--type-unit)); }
+  :is(main, .site-footer) [class~="tracking-[-0.48px]"] { letter-spacing: calc(-.48 * var(--type-unit)); }
+  :is(main, .site-footer) [class~="tracking-[-0.56px]"] { letter-spacing: calc(-.56 * var(--type-unit)); }
+  :is(main, .site-footer) [class~="tracking-[-0.6px]"] { letter-spacing: calc(-.6 * var(--type-unit)); }
+  :is(main, .site-footer) [class~="tracking-[-0.64px]"] { letter-spacing: calc(-.64 * var(--type-unit)); }
+  :is(main, .site-footer) [class~="tracking-[-0.76px]"] { letter-spacing: calc(-.76 * var(--type-unit)); }
+  main [class~="tracking-[-1px]"] { letter-spacing: calc(-1 * var(--type-unit)); }
+  main [class~="tracking-[-1.25px]"] { letter-spacing: calc(-1.25 * var(--type-unit)); }
+  main [class~="tracking-[-1.44px]"] { letter-spacing: calc(-1.44 * var(--type-unit)); }
+  main [class~="tracking-[-1.6px]"] { letter-spacing: calc(-1.6 * var(--type-unit)); }
+  main [class~="tracking-[-2.4px]"] { letter-spacing: calc(-2.4 * var(--type-unit)); }
+  main [class~="tracking-[-6px]"] { letter-spacing: calc(-6 * var(--type-unit)); }
+
+  /* Keep the same measure (characters per line) for capped text blocks. */
+  main [class*="text-"][class~="max-w-[616px]"] { max-width: calc(616 * var(--type-unit)); }
+  main [class*="text-"][class~="max-w-[651px]"] { max-width: calc(651 * var(--type-unit)); }
+  main [class*="text-"][class~="max-w-[706px]"] { max-width: calc(706 * var(--type-unit)); }
+  main [class*="text-"][class~="max-w-[720px]"] { max-width: calc(720 * var(--type-unit)); }
+  main [class*="text-"][class~="max-w-[745px]"] { max-width: calc(745 * var(--type-unit)); }
+  main [class*="text-"][class~="max-w-[751px]"] { max-width: calc(751 * var(--type-unit)); }
+  main [class*="text-"][class~="max-w-[800px]"] { max-width: calc(800 * var(--type-unit)); }
+  main [class*="text-"][class~="max-w-[861px]"] { max-width: calc(861 * var(--type-unit)); }
+  main [class*="text-"][class~="max-w-[901px]"] { max-width: calc(901 * var(--type-unit)); }
+  main [class*="text-"][class~="max-w-[1200px]"] { max-width: calc(1200 * var(--type-unit)); }
+
+  /* Illustrations already scale as a unit; don't scale their labels twice. */
+  .scaled-artwork { --type-unit: 1px; }
+  .persona-section article > div:first-child { flex-direction: row; gap: calc(24 * var(--type-unit)); }
+  .persona-section article > div:first-child > div:last-child { min-width: 0; }
+  .persona-section article [class~="size-[190px]"] { width: calc(190 * var(--type-unit)); height: calc(190 * var(--type-unit)); }
+}

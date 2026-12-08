@@ -1,3 +1,4 @@
+import { useSectionCopy } from '../../locales/useSectionCopy'
 import imgCommanderScreen from '../../assets/exported/19f7833a56f8916a65f7347d497dbfb462e5a600.png'
 import imgMemberScreen from '../../assets/exported/e521b33d2deb5531c6ab4e963c44ce0bad12a425.png'
 import imgOnboardingCamera from '../../assets/exported/9e932de3fbd7a9a9a1f45db4ac5b1619e5a1f192.png'
@@ -61,22 +62,23 @@ function ScreenMockup({ src, alt }: { src: string; alt: string }) {
 }
 
 export default function ServiceUISection() {
+  const t = useSectionCopy("ServiceUISection")
   const [activeStep, setActiveStep] = useState(0)
   const currentStep = ONBOARDING_STEPS[activeStep]
 
   return (
     <section
-      className="relative w-full overflow-hidden bg-white min-h-[3037px]"
+      className="service-section relative w-full overflow-hidden bg-white min-h-[3037px]"
       data-name="section14"
     >
       {/* onboarding block — h 1482, content top 238, gap 104 */}
       <div className="absolute left-0 right-0 top-0 h-[1482px] bg-white">
-        <div className="absolute left-0 right-0 top-[238px] flex flex-col gap-[104px] px-6 md:px-[200px]">
+        <div className="absolute left-0 right-0 top-[238px] flex flex-col gap-[104px] page-gutter">
           <div className="flex w-fit flex-col items-start gap-[28px]">
-            <Badge>Onboarding</Badge>
+            <Badge>{t("Onboarding")}</Badge>
             <div className="text-[50px] font-semibold leading-[1.3] tracking-[-1px] text-[#0b0b0b]">
-              <p className="mb-0 whitespace-nowrap">Begin Your Registration</p>
-              <p className="mb-0 whitespace-nowrap">for Safer Operations</p>
+              <p className="mb-0 whitespace-nowrap">{t("Begin Your Registration")}</p>
+              <p className="mb-0 whitespace-nowrap">{t("for Safer Operations")}</p>
             </div>
           </div>
 
@@ -97,7 +99,7 @@ export default function ServiceUISection() {
               <div className="text-[20px] font-bold leading-[1.5] tracking-[-0.4px] text-[#999999]">
                 {currentStep.cardTitle.map((line) => (
                   <p key={line} className="mb-0">
-                    {line}
+                    {t(line)}
                   </p>
                 ))}
               </div>
@@ -109,6 +111,7 @@ export default function ServiceUISection() {
                     <button
                       key={step.label}
                       type="button"
+                      aria-pressed={isActive}
                       onClick={() => setActiveStep(index)}
                       className="flex h-[45px] w-full items-center gap-4 text-left" 
                     >
@@ -120,7 +123,7 @@ export default function ServiceUISection() {
                           isActive ? 'text-[#333333]' : 'text-[#999999]'
                         }`}
                       >
-                        {step.label}
+                        {t(step.label)}
                       </span>
                     </button>
                   )
@@ -133,24 +136,25 @@ export default function ServiceUISection() {
 
       {/* main title — top 1686, gap 28 */}
       <div
-        className="absolute left-0 right-0 top-[1686px] flex flex-col items-start gap-[28px] px-6 md:px-[200px]"
+        className="absolute left-0 right-0 top-[1686px] flex flex-col items-start gap-[28px] page-gutter"
         data-name="title"
       >
-        <Badge>Main</Badge>
+        <Badge>{t("Main")}</Badge>
         <div className="max-w-[800px] text-[40px] font-semibold leading-[1.3] tracking-[-1px] text-[#0b0b0b]">
-          <p className="mb-0">From Dispatch to Recovery,</p>
-          <p className="mb-0">Everything You Need in One View</p>
+          <p className="mb-0">{t("From Dispatch to Recovery,")}</p>
+          <p className="mb-0">{t("Everything You Need in One View")}</p>
         </div>
       </div>
 
       {/* 대원 — top 1756, right aligned, gap 20 */}
       <div
-        className="absolute left-0 right-0 top-[1756px] flex flex-col items-end gap-5 px-6 md:px-[200px]"
+        className="absolute left-0 right-0 top-[1756px] flex flex-col items-end gap-5 page-gutter"
         data-name="대원"
       >
         <div className="relative h-[457px] w-[746px] max-w-full shrink-0 overflow-hidden rounded-[30px]">
           <video
             src="/videos/main_3.mp4#t=0.001"
+            poster={imgMemberScreen}
             className="size-full rounded-[30px] object-cover"
             autoPlay
             loop
@@ -159,18 +163,19 @@ export default function ServiceUISection() {
           />
         </div>
         <p className="w-full text-right text-[18px] leading-[1.5] tracking-[-0.36px] text-[#999999]">
-          Firefighter Dashboard
+          {t("Firefighter Dashboard")}
         </p>
       </div>
 
       {/* 지휘관 — top 2134, left aligned, gap 20 */}
       <div
-        className="absolute left-0 right-0 top-[2134px] flex flex-col items-start gap-5 px-6 md:px-[200px]"
+        className="absolute left-0 right-0 top-[2134px] flex flex-col items-start gap-5 page-gutter"
         data-name="지휘관"
       >
         <div className="relative h-[457px] w-[746px] max-w-full shrink-0 overflow-hidden rounded-[30px]">
           <video
             src="/videos/main_4.mp4#t=0.001"
+            poster={imgCommanderScreen}
             className="size-full rounded-[30px] object-cover"
             autoPlay
             loop
@@ -179,20 +184,20 @@ export default function ServiceUISection() {
           />
         </div>
         <p className="text-[18px] leading-[1.5] tracking-[-0.36px] text-[#999999]">
-          Commander Dashboard
+          {t("Commander Dashboard")}
         </p>
       </div>
 
       {/* description — top 2522, right aligned, gap 18, w 616 */}
       <div
-        className="absolute left-0 right-0 top-[2522px] flex flex-col items-end gap-[18px] px-6 md:px-[200px]"
+        className="absolute left-0 right-0 top-[2522px] flex flex-col items-end gap-[18px] page-gutter"
         data-name="Frame 2147238584"
       >
         <div className="w-full max-w-[616px] text-[30px] font-semibold leading-[1.25] tracking-[-0.6px] text-[#0b0b0b]">
-          <p className="mb-0">Personalized Tactical Control System</p>
+          <p className="mb-0">{t("Personalized Tactical Control System")}</p>
         </div>
         <p className="w-full max-w-[616px] text-[20px] leading-[1.6] tracking-[-0.48px] text-[#999999]">
-          Objective operational data replaces guesswork, enabling firefighters to respond with confidence and precision. From field command and crew management to recovery and mental wellness support, every critical function is unified within a single intuitive dashboard experience.
+          {t("Objective operational data replaces guesswork, enabling firefighters to respond with confidence and precision. From field command and crew management to recovery and mental wellness support, every critical function is unified within a single intuitive dashboard experience.")}
         </p>
       </div>
     </section>

@@ -1,3 +1,4 @@
+import { useSectionCopy } from '../../locales/useSectionCopy'
 import imgArrowChevron100 from '../../assets/exported/730e34ebcc2354414dffe604e177b53eb345c0cb.svg'
 import imgArrowChevron30 from '../../assets/exported/2c3852847dcdf147f72843967eac502daabbbc60.svg'
 import imgArrowChevron60 from '../../assets/exported/341baeaa5e7341b57288250c06a5e6388e79f154.svg'
@@ -179,6 +180,7 @@ const testimonials = [
 ]
 
 export default function PainPointsSection() {
+  const t = useSectionCopy("PainPointsSection")
   const [isArrowVisible, setIsArrowVisible] = useState(false)
   const [isArticleVisible, setIsArticleVisible] = useState(false)
   const arrowContainerRef = useRef<HTMLDivElement>(null)
@@ -216,24 +218,24 @@ export default function PainPointsSection() {
 
   return (
     <section
-      className="relative w-full bg-fica-black"
+      className="pain-section relative w-full bg-fica-black"
       data-name="section7_1"
     >
       <div className="mx-auto flex w-full max-w-[1920px] flex-col items-center gap-[100px]">
-        <div className="flex w-full flex-col items-start gap-[28px] px-6 md:px-[200px]">
+        <div className="flex w-full flex-col items-start gap-[28px] page-gutter">
           <p className="w-full font-[family-name:var(--font-clash)] text-[28px] font-semibold leading-[1.5] text-fica-yellow">
             Pain Points
           </p>
           <h2 className="w-full text-[40px] font-semibold leading-[1.3] tracking-[-1px] text-fica-text">
-            <span className="block">What's Slowing Down </span>
-            <span className="block">Firefighters on the Scene?</span>
+            <span className="block">{t("What's Slowing Down")} </span>
+            <span className="block">{t("Firefighters on the Scene?")}</span>
           </h2>
         </div>
 
         <div className="relative min-h-[988px] w-full">
           <div className="flex w-full flex-col items-center gap-[24px]">
             <div className="flex w-full flex-col items-center">
-              <div className="mb-[-16px] flex h-[435px] w-full flex-col items-end gap-[19px] px-6 md:px-[200px]">
+              <div className="mb-[-16px] flex h-[435px] w-full flex-col items-end gap-[19px] page-gutter">
                 <div className="flex w-full items-center gap-[30px]">
                   {testimonials.map((item) => (
                     <article
@@ -247,26 +249,26 @@ export default function PainPointsSection() {
                           <ProfileAvatar
                             variant={item.profileVariant}
                             src={item.photo}
-                            name={item.name}
+                            name={t(item.name)}
                           />
                           <div className="flex w-[228px] flex-col leading-[1.5]">
                             <p className="text-[30px] font-bold tracking-[-0.6px] text-fica-text">
-                              {item.name}
+                              {t(item.name)}
                             </p>
                             <p className="whitespace-nowrap text-[20px] tracking-[-0.4px] text-fica-muted">
-                              {item.station}
+                              {t(item.station)}
                             </p>
                           </div>
                         </div>
                         <p className="text-[24px] leading-[1.6] tracking-[-0.48px] text-fica-text">
-                          {item.quote}
+                          {t(item.quote)}
                         </p>
                       </div>
                     </article>
                   ))}
                 </div>
                 <p className="w-full text-right text-[18px] leading-[1.5] tracking-[-0.36px] text-[#666666]">
-                  Based on Real Survey Responses
+                  {t("Based on Real Survey Responses")}
                 </p>
               </div>
 
@@ -280,7 +282,7 @@ export default function PainPointsSection() {
               </div>
             </div>
 
-            <div className="w-full px-6 md:px-[200px]">
+            <div className="w-full page-gutter">
               <article
                 ref={lastArticleRef}
                 className={`relative h-[262px] w-full rounded-[30px] bg-[#141414] transition-all duration-1000 ease-out ${
@@ -289,15 +291,15 @@ export default function PainPointsSection() {
               >
                 <div className="absolute left-1/2 top-[calc(50%-2.5px)] flex w-full max-w-[1120px] -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-[28px] px-6 text-center">
                   <h3 className="w-full whitespace-nowrap text-[32px] font-bold leading-[1.4] tracking-[-0.64px] text-fica-yellow">
-                    Entering Without Information Creates Critical Operational Risks
+                    {t("Entering Without Information Creates Critical Operational Risks")}
                   </h3>
                   <div className="w-full text-[24px] leading-[1.6] tracking-[-0.48px] text-fica-muted opacity-80">
                     <p className="mb-0">
-                      Without pre-entry information, firefighters face greater uncertainty and operational risk. 
+                      {t("Without pre-entry information, firefighters face greater uncertainty and operational risk.")}
                     </p>
                     
                     <p>
-                      This information gap increases psychological pressure and affects decision-making in the field.
+                      {t("This information gap increases psychological pressure and affects decision-making in the field.")}
                     </p>
                   </div>
                 </div>

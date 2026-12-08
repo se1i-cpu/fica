@@ -1,3 +1,4 @@
+import { useSectionCopy } from '../../locales/useSectionCopy'
 import imgConnectorLine from '../../assets/exported/97a1aa543a23cdd06a065c8592d428d01741ac70.svg'
 import imgFlow from '../../assets/exported/181d6ff5aa2c458786f8742a015db19450d64562.png'
 import imgProfile1 from '../../assets/exported/54f895aa46a1d3777b7663efb1648b4ec7396bb4.png'
@@ -41,6 +42,7 @@ type PersonaCardProps = {
 }
 
 function PersonaCard({ name, age, role, photo, quote, painPoints, needs }: PersonaCardProps) {
+  const t = useSectionCopy("PersonaSection")
   return (
     <article className="flex h-full flex-col rounded-[30px] bg-[#141414] px-[34px] pt-[48px] pb-[48px]">
       <div className="mb:justify-between mb-auto flex flex-col gap:justify-between sm:flex-row sm:items-start sm:justify-between">
@@ -60,7 +62,7 @@ function PersonaCard({ name, age, role, photo, quote, painPoints, needs }: Perso
         <p className="mb-2 px-2 text-lg font-bold text-fica-text">Pain Point</p>
         <div className="rounded-[15px] bg-[#1d1d1d] px-[28px] py-6 text-[16px] leading-[1.43] text-fica-text">
           {painPoints.map((point) => (
-            <p key={point}>{point}</p>
+            <p key={point}>{t(point)}</p>
           ))}
         </div>
       </div>
@@ -68,7 +70,7 @@ function PersonaCard({ name, age, role, photo, quote, painPoints, needs }: Perso
         <p className="mb-2 px-2 text-lg font-bold text-fica-yellow">Needs</p>
         <div className="rounded-[15px] bg-fica-yellow px-[28px] py-6 text-[16px] font-semibold leading-[1.43] text-fica-dark">
           {needs.map((need) => (
-            <p key={need}>{need}</p>
+            <p key={need}>{t(need)}</p>
           ))}
         </div>
       </div>
@@ -77,6 +79,7 @@ function PersonaCard({ name, age, role, photo, quote, painPoints, needs }: Perso
 }
 
 export default function PersonaSection() {
+  const t = useSectionCopy("PersonaSection")
   const [isConnectorVisible, setIsConnectorVisible] = useState(false)
   const connectorRef = useRef<HTMLDivElement>(null)
 
@@ -98,7 +101,7 @@ export default function PersonaSection() {
 
   return (
     <section
-      className="relative w-full min-h-[1784px] overflow-hidden bg-fica-black"
+      className="persona-section relative w-full min-h-[1784px] overflow-hidden bg-fica-black"
       data-name="section8"
     >
       <div
@@ -108,24 +111,24 @@ export default function PersonaSection() {
         <img src={imgFlow} alt="" className="size-full object-cover" />
       </div>
 
-      <div className="relative z-10 px-6 pt-[320px] md:px-[200px]">
+      <div className="relative z-10 pt-[320px] page-gutter">
         <p className="mb-32 font-[family-name:var(--font-clash)] text-[28px] font-semibold text-fica-yellow">
           Persona
         </p>
         <div className="mb-30">
           <div className="grid w-full gap-[30px] lg:grid-cols-2">
             <PersonaCard
-              name="Minjun Kim ㅣ"
-              age="Male, 34"
+              name={t("Minjun Kim ㅣ")}
+              age={t("Male, 34")}
               role={
                 <>
-                119 Rescue Team, Fire Station in Gyeonggi Province
+                {t("119 Rescue Team, Fire Station in Gyeonggi Province")}
                 <br />
-                7 Years of Service
+                {t("7 Years of Service")}
                 </>
               }
               photo={imgProfile1}
-              quote="“Before entering, I review the robot-generated 3D map of the scene through my AR goggles. Even in dense smoke, I can move directly toward the fire source and victims without hesitation, significantly reducing response time.”"
+              quote={t("“Before entering, I review the robot-generated 3D map of the scene through my AR goggles. Even in dense smoke, I can move directly toward the fire source and victims without hesitation, significantly reducing response time.”")}
               painPoints={[
                 'Entering unfamiliar structures leads to lengthy search and waiting times.',
                 'Firefighters are forced to rely on radio communication when accessing critical information.',
@@ -136,17 +139,17 @@ export default function PersonaSection() {
               ]}
             />
             <PersonaCard
-              name="Yiseul Choi ㅣ"
-              age="Female, 28"
+              name={t("Yiseul Choi ㅣ")}
+              age={t("Female, 28")}
               role={
                 <>
-                Fire Suppression Unit, Fire Station in Gyeongsangbuk-do
+                {t("Fire Suppression Unit, Fire Station in Gyeongsangbuk-do")}
                 <br />
-                4 Years of Service
+                {t("4 Years of Service")}
                 </>
               }
               photo={imgProfile2}
-              quote="“Since the robot starts recording operational data before entry, the time previously spent reconstructing events and writing reports after deployment has been virtually eliminated.”"
+              quote={t("“Since the robot starts recording operational data before entry, the time previously spent reconstructing events and writing reports after deployment has been virtually eliminated.”")}
               painPoints={[
                 'Incident data must be reconstructed after operations.',
                 'Extensive paperwork consumes valuable recovery time.',
@@ -171,9 +174,9 @@ export default function PersonaSection() {
             Insight
           </p>
           <p className="text-[38px] leading-[1.37] tracking-[-0.76px] text-fica-text">
-            <strong>Faster Initial Response </strong>Enables Both 
+            <strong>{t("Faster Initial Response")}</strong>{t(" Enables Both ")}
             <br />
-            <strong>Administrative Efficiency </strong>and <strong>Psychological Recovery</strong>
+            <strong>{t("Administrative Efficiency")}</strong>{t(" and ")}<strong>{t("Psychological Recovery")}</strong>
           </p>
         </div>
       </div>

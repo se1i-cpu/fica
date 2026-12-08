@@ -1,3 +1,4 @@
+import { useSectionCopy } from '../../locales/useSectionCopy'
 import { useState } from 'react'
 import imgTabletSlide1 from '../../assets/exported/13fe79f7f341ecde78a9acac4806892b561acf2c.png'
 import imgTabletSlide2 from '../../assets/exported/9bf25157f120c69655336140cf482038fc857fbb.png'
@@ -114,8 +115,6 @@ const DEVICE_SECTIONS: DeviceSection[] = [
   },
 ]
 
-const SECTION_GAPS = [430, 352] as const
-
 function SlideImage({ slide, alt }: { slide: SlideCard; alt: string }) {
   if (slide.imageFit === 'robot-scan') {
     return (
@@ -133,6 +132,7 @@ function SlideImage({ slide, alt }: { slide: SlideCard; alt: string }) {
 }
 
 function SlideSection({ section }: { section: DeviceSection }) {
+  const t = useSectionCopy("DifferentiationSection")
   const [activeIndex, setActiveIndex] = useState(0)
 
   const isFirst = activeIndex === 0
@@ -150,12 +150,12 @@ function SlideSection({ section }: { section: DeviceSection }) {
     <div className="relative w-full" data-name={section.name}>
       <div className="flex flex-col gap-[18px] pr-[122px]">
         <h3 className="text-[32px] font-semibold leading-[1.6] tracking-[-0.64px] text-fica-dark">
-          {section.deviceTitle}
+          {t(section.deviceTitle)}
         </h3>
-        <div className="max-w-[1134px] whitespace-nowrap text-[20px] leading-[1.6] tracking-[-0.48px] text-[#333]/80">
+        <div className="max-w-[1134px] whitespace-normal text-[20px] leading-[1.6] tracking-[-0.48px] text-[#333]/80">
           {section.deviceDescription.map((paragraph, index) => (
             <p key={`${section.name}-desc-${index}`} className="mb-0">
-              {paragraph}
+              {t(paragraph)}
             </p>
           ))}
         </div>
@@ -193,31 +193,32 @@ function SlideSection({ section }: { section: DeviceSection }) {
         aria-live="polite"
       >
         <div
-          className="flex w-max items-start gap-[30px] transition-transform duration-500 ease-out"
+          className="technique-track flex items-start gap-[30px] transition-transform duration-500 ease-out"
           style={{
-            transform: `translateX(calc(-${activeIndex} * (1134px + 30px)))`,
+            transform: `translateX(calc(-${activeIndex} * (100% + 30px)))`,
           }}
         >
           {section.slides.map((slide, index) => (
             <div
               key={index}
-              className={`relative flex w-[1134px] flex-col gap-[30px] transition-opacity duration-300 ${
+              aria-hidden={index !== activeIndex}
+              className={`technique-slide relative flex flex-col gap-[30px] transition-opacity duration-300 ${
                 index === activeIndex ? 'opacity-100' : 'opacity-50'
               }`}
             >
               <div className="relative h-[696px] w-[1134px] shrink-0 overflow-hidden rounded-[30px]">
-                <SlideImage slide={slide} alt={section.deviceTitle} />
+                <SlideImage slide={slide} alt={t(section.deviceTitle)} />
               </div>
               <div className="flex flex-col gap-[12px]">
                 {slide.title && (
                   <h4 className="text-[24px] font-semibold leading-[1.4] tracking-[-0.48px] text-fica-dark">
-                    {slide.title}
+                    {t(slide.title)}
                   </h4>
                 )}
                 <div className="text-[20px] leading-[1.5] tracking-[-0.4px] text-[#333]/80">
                   {slide.caption.map((paragraph, cIndex) => (
                     <p key={`${section.name}-caption-${index}-${cIndex}`} className="mb-0">
-                      {paragraph}
+                      {t(paragraph)}
                     </p>
                   ))}
                 </div>
@@ -231,21 +232,22 @@ function SlideSection({ section }: { section: DeviceSection }) {
 }
 
 export default function DifferentiationSection() {
+  const t = useSectionCopy("DifferentiationSection")
   return (
-    <section id="technique" className="w-full bg-[#f5f5f5] px-6 pt-[360px] pb-[380px] md:px-[200px]" data-name="section9">
+    <section id="technique" className="technique-section w-full bg-[#f5f5f5] pt-[360px] pb-[380px] page-gutter" data-name="section9">
       <div className="mb-[188px] flex flex-col gap-[28px]">
         <p className="font-[family-name:var(--font-clash)] text-[28px] font-semibold leading-[1.5] text-fica-dark">
           Differentiation Strategy
         </p>
         <h2 className="max-w-[901px] text-[50px] font-semibold leading-[1.3] tracking-[-1px] text-fica-dark">
-          FICA's Integrated Tactical System Powered by Three Core Technologies
+          {t("FICA's Integrated Tactical System Powered by Three Core Technologies")}
         </h2>
       </div>
 
       {DEVICE_SECTIONS.map((section, index) => (
         <div
           key={section.name}
-          style={index > 0 ? { marginTop: SECTION_GAPS[index - 1] } : undefined}
+          className={index > 0 ? 'technique-following' : undefined}
         >
           <SlideSection section={section} />
         </div>

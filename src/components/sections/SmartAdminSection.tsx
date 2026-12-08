@@ -1,3 +1,4 @@
+import { useSectionCopy } from '../../locales/useSectionCopy'
 import imgAsset1 from '../../assets/exported/d7c61c9e4eac458a26783c55f3a0d040af407a37.png'
 import imgAsset2 from '../../assets/exported/a7f6091b297e378a0492a72cc969917ffac3f1e6.png'
 import imgAsset3 from '../../assets/exported/228490f8866b260f11c3d47b9bf9a4f38a8a2d48.png'
@@ -145,6 +146,7 @@ function InfinitySlider() {
 }
 
 function ConsultLine() {
+  const t = useSectionCopy("SmartAdminSection")
   return (
     <>
       <div
@@ -175,13 +177,14 @@ function ConsultLine() {
         className="pointer-events-none absolute left-[320.5px] top-[82.68px] hidden -translate-x-1/2 whitespace-nowrap text-[20px] leading-[1.5] tracking-[-0.4px] text-[#333333] md:block"
         data-node-id="3390:12454"
       >
-        Appointment
+        {t("Appointment")}
       </p>
     </>
   )
 }
 
 function ProgramLine() {
+  const t = useSectionCopy("SmartAdminSection")
   return (
     <>
       <div
@@ -216,23 +219,24 @@ function ProgramLine() {
         className="pointer-events-none absolute left-[312.5px] top-[69px] hidden -translate-x-1/2 whitespace-nowrap text-[20px] leading-[1.5] tracking-[-0.4px] text-[#333333] md:block"
         data-node-id="3390:12455"
       >
-        Program Detail
+        {t("Program Detail")}
       </p>
     </>
   )
 }
 
 export default function SmartAdminSection() {
+  const t = useSectionCopy("SmartAdminSection")
   return (
     <section
-      className="relative w-full overflow-hidden bg-[#f5f5f5] min-h-[4955px]"
+      className="admin-section relative w-full overflow-hidden bg-[#f5f5f5] min-h-[4955px]"
       data-name="section16"
     >
       {/* 스마트 행정 — top 214 */}
-      <div className="absolute left-0 right-0 top-[214px] px-6 md:px-[200px]" data-name="title">
-        <SectionHeading badge="Smart Administration">
-          <p className="mb-0">Reducing Administrative Burden </p>
-          <p className="mb-0">Through Automation</p>
+      <div className="absolute left-0 right-0 top-[214px] page-gutter" data-name="title">
+        <SectionHeading badge={t("Smart Administration")}>
+          <p className="mb-0">{t("Reducing Administrative Burden")} </p>
+          <p className="mb-0">{t("Through Automation")}</p>
         </SectionHeading>
       </div>
 
@@ -245,10 +249,10 @@ export default function SmartAdminSection() {
       </div>
 
       {/* 심리케어 — top 1494 */}
-      <div className="absolute left-0 right-0 top-[1494px] px-6 md:px-[200px]" data-name="title">
-        <SectionHeading badge="Mental Care">
-          <p className="mb-0">Managing Psychological Aftereffects </p>
-          <p className="mb-0">for Sustainable Operations</p>
+      <div className="absolute left-0 right-0 top-[1494px] page-gutter" data-name="title">
+        <SectionHeading badge={t("Mental Care")}>
+          <p className="mb-0">{t("Managing Psychological Aftereffects")} </p>
+          <p className="mb-0">{t("for Sustainable Operations")}</p>
         </SectionHeading>
       </div>
 
@@ -271,8 +275,8 @@ export default function SmartAdminSection() {
       {/* 전문 심리 상담사 — left 846, top 2478 */}
       <FeatureText
         className="absolute left-6 top-[2478px] w-full max-w-[874px] md:left-[846px]"
-        title="Professional Counseling Support"
-        description="Connect with certified mental health professionals through private real-time counseling and appointment scheduling. Personalized support is provided based on individual stress and recovery data to promote long-term psychological resilience."
+        title={t("Professional Counseling Support")}
+        description={t("Connect with certified mental health professionals through private real-time counseling and appointment scheduling. Personalized support is provided based on individual stress and recovery data to promote long-term psychological resilience.")}
       />
 
       {/* care 2 — top 2951, 자가진단 */}
@@ -307,8 +311,8 @@ export default function SmartAdminSection() {
       {/* 자가진단 및 AI분석리포트 — left 845, top 3529 */}
       <FeatureText
         className="absolute left-6 top-[3529px] w-full max-w-[905px] md:left-[845px]"
-        title="Self-Assessment & AI Analysis Report"
-        description="AI analyzes self-assessments and accumulated biometric data to evaluate current stress levels. Personalized reports provide actionable insights for continuous mental health management and recovery."
+        title={t("Self-Assessment & AI Analysis Report")}
+        description={t("AI analyzes self-assessments and accumulated biometric data to evaluate current stress levels. Personalized reports provide actionable insights for continuous mental health management and recovery.")}
       />
 
       {/* care 3 — top 4021, 프로그램 */}
@@ -337,8 +341,8 @@ export default function SmartAdminSection() {
       {/* 맞춤형 회복 프로그램 — left 846, top 4602 */}
       <FeatureText
         className="absolute left-6 top-[4602px] w-full max-w-[874px] md:left-[846px]"
-        title="Personalized Recovery Program Recommendation"
-        description="Based on AI psychological analysis reports and real-time stress indicators, personalized recovery programs are recommended to support each firefighter's mental well-being."
+        title={t("Personalized Recovery Program Recommendation")}
+        description={t("Based on AI psychological analysis reports and real-time stress indicators, personalized recovery programs are recommended to support each firefighter's mental well-being.")}
       />
     </section>
   )

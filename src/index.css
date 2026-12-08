@@ -1,4 +1,6 @@
 @import 'tailwindcss';
+@import './responsive.css';
+@import './typography.css';
 
 @theme {
   --color-fica-yellow: #f3ff47;
@@ -6,6 +8,7 @@
   --color-fica-dark: #0b0b0b;
   --color-fica-grey: #141414;
   --color-fica-muted: #999999;
+  --color-fica-tertiary: #666666;
   --color-fica-text: #e0e0e0;
   --color-fica-hero: #fbf88e;
   --font-clash: 'Clash Display', system-ui, sans-serif;
