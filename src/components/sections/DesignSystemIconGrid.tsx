@@ -5,8 +5,10 @@ import SectionBadge from '../ui/SectionBadge'
 
 function IconBox({ size, children }: { size: string; children: ReactNode }) {
   return (
-    <div className={`group relative shrink-0 overflow-clip bg-[#0a0a0a] opacity-80 text-fica-text transition-colors hover:text-fica-yellow ${size}`}>
-      {children}
+    <div className="design-icon-tile grid size-[38px] shrink-0 place-items-center text-fica-text/80 transition-colors hover:text-fica-yellow">
+      <div className={`relative ${size}`}>
+        {children}
+      </div>
     </div>
   )
 }
@@ -14,7 +16,7 @@ function IconBox({ size, children }: { size: string; children: ReactNode }) {
 function IconSvg({ inset, name }: { inset: string; name: DesignSystemIconName }) {
   return (
     <div className={`absolute ${inset}`}>
-      <ColorizableSvg svg={designSystemIcons[name]} className="text-fica-text group-hover:text-fica-yellow" />
+      <ColorizableSvg src={designSystemIcons[name]} />
     </div>
   )
 }
@@ -83,8 +85,8 @@ export default function DesignSystemIconGrid() {
             </IconBox>
             <IconBox size="size-[36.575px]">
               <div className="absolute bottom-[8.33%] left-1/4 right-[29.17%] top-[8.33%] flex items-center justify-center [container-type:size]">
-                <div className="-scale-x-100 h-full w-full flex-none text-fica-text">
-                  <ColorizableSvg svg={designSystemIcons.vector929Stroke1} />
+                <div className="-scale-x-100 h-full w-full flex-none">
+                  <ColorizableSvg src={designSystemIcons.vector929Stroke1} />
                 </div>
               </div>
             </IconBox>
@@ -157,8 +159,8 @@ export default function DesignSystemIconGrid() {
             <IconBox size="size-[36.583px]">
               <IconSvg inset="inset-[8.33%_8.33%_50.95%_50.95%]" name="vector929Stroke3" />
               <div className="absolute bottom-[9.28%] left-[8.33%] right-[50.95%] top-1/2 flex items-center justify-center [container-type:size]">
-                <div className="h-full w-full flex-none rotate-180 text-fica-text">
-                  <ColorizableSvg svg={designSystemIcons.vector929Stroke4} />
+                <div className="h-full w-full flex-none rotate-180">
+                  <ColorizableSvg src={designSystemIcons.vector929Stroke4} />
                 </div>
               </div>
             </IconBox>
@@ -173,8 +175,8 @@ export default function DesignSystemIconGrid() {
             </IconBox>
             <IconBox size="size-[37.992px]">
               <div className="absolute inset-[6.8%_7.04%_7.04%_6.8%] flex items-center justify-center [container-type:size]">
-                <div className="h-[70.71%] w-[70.71%] flex-none -rotate-45 text-fica-text">
-                  <ColorizableSvg svg={designSystemIcons.vector18} />
+                <div className="h-[70.71%] w-[70.71%] flex-none -rotate-45">
+                  <ColorizableSvg src={designSystemIcons.vector18} />
                 </div>
               </div>
             </IconBox>
@@ -188,8 +190,8 @@ export default function DesignSystemIconGrid() {
               <IconSvg inset="inset-[12.5%_8.33%_8.33%_8.33%]" name="vector21" />
             </IconBox>
             <IconBox size="size-[38px]">
-              <div className="absolute inset-x-[4.07px] top-[23.38px] aspect-[40.669/3.05] text-fica-text">
-                <ColorizableSvg svg={designSystemIcons.rectangle440} />
+              <div className="absolute inset-x-[4.07px] top-1/2 aspect-[40.669/3.05] -translate-y-1/2">
+                <ColorizableSvg src={designSystemIcons.rectangle440} />
               </div>
             </IconBox>
           </IconColumn>

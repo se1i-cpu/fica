@@ -211,6 +211,7 @@ export default function SmartAdminSection() {
         <CareFeature
           secondary={<div className="care-screen"><video src="/videos/program.mp4" autoPlay loop muted playsInline className="size-full object-contain" /></div>}
           primary={<img src={imgProgramLarge} alt="맞춤형 회복 프로그램" className="size-full object-contain" />}
+          className="care-feature-program"
           marker={<CareNote outer={imgEllipse88} inner={imgEllipse89} line={imgVector939}>{t("Program Detail")}</CareNote>}
           title={t("Personalized Recovery Program Recommendation")}
           description={t("Based on AI psychological analysis reports and real-time stress indicators, personalized recovery programs are recommended to support each firefighter's mental well-being.")}

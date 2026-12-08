@@ -78,9 +78,27 @@ button:focus-visible, a:focus-visible { outline: 3px solid #8a9400; outline-offs
 .device-visual { grid-area: visual; align-self: end; }
 .device-visual, .device-description { position: relative; min-width: 0; width: 100%; }
 .device-description { grid-area: description; align-self: end; }
-.device-controls { grid-area: controls; justify-self: end; align-self: start; }
-.device-controls button { flex-shrink: 0; }
+.device-controls {
+  grid-area: controls;
+  justify-self: end;
+  align-self: start;
+  margin-block-start: clamp(24px, 4.17vw, 80px);
+}
 .device-pagination { grid-area: pagination; }
+.slide-arrow-button {
+  display: grid;
+  flex: none;
+  width: 50px;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 50%;
+}
+.slide-arrow-button img { grid-area: 1 / 1; width: 100%; height: auto; }
+.slide-arrow-button .slide-arrow-glyph { width: 56%; }
+.slide-arrow-mirrored { scale: -1 1; }
+.slide-arrow-button:enabled { cursor: pointer; }
+.slide-arrow-button:enabled:hover { filter: brightness(1.1); }
+.top-button { inset-inline-end: var(--page-gutter); inset-block-end: clamp(24px, 3.49vw, 67px); }
 
 .research-section { padding-block: var(--section-space); }
 
@@ -149,8 +167,8 @@ button:focus-visible, a:focus-visible { outline: 3px solid #8a9400; outline-offs
   }
   .device-heading { margin-bottom: 0; }
   .device-pagination { justify-content: flex-start; }
-  .device-controls { gap: 12px; }
-  .device-controls button { width: 44px; height: 44px; }
+  .device-controls { gap: 12px; margin-block-start: 0; }
+  .slide-arrow-button { width: 44px; }
   .device-description { max-width: none; }
   .technique-slide { gap: 24px; }
 
@@ -162,7 +180,6 @@ button:focus-visible, a:focus-visible { outline: 3px solid #8a9400; outline-offs
   .footer-credits { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
   .footer-brand img { width: 58px; height: 58px; }
   .footer-brand span { font-size: 42px; }
-  [data-name="top_btn"] { bottom: 24px; right: 20px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

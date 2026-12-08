@@ -124,7 +124,7 @@ export default function ServiceUISection() {
                     onClick={() => setActiveStep(index)}
                     className="service-ui-option w-full text-left"
                   >
-                    <img src={imgArrow} alt="" className={isActive ? '' : 'invisible'} />
+                    <img src={imgArrow} alt="" width={28} height={28} className={`service-ui-option-arrow ${isActive ? '' : 'invisible'}`} />
                     <span
                       className={`min-w-0 font-bold leading-[1.4] tracking-[-0.02em] ${
                         isActive ? 'text-[#333333]' : 'text-[#999999]'

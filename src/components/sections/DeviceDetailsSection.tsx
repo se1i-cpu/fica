@@ -64,10 +64,10 @@ function CircleDivider() {
   return (
     <div
       ref={containerRef}
-      className="detail-divider relative overflow-hidden" aria-hidden="true" data-name="circle"
+      className={`detail-divider relative overflow-hidden ${isExpanded ? 'detail-divider-expanded' : ''}`} aria-hidden="true" data-name="circle"
     >
       <div
-        className={`pointer-events-none absolute inset-x-0 bottom-0 h-[73.4%] transition-opacity duration-500 ease-out ${
+        className={`detail-divider-mask pointer-events-none absolute transition-opacity duration-500 ease-out ${
           variant === 'variant2' ? 'opacity-100' : 'opacity-0'
         }`}
         aria-hidden
@@ -76,7 +76,7 @@ function CircleDivider() {
       </div>
 
       <div
-        className={`pointer-events-none absolute inset-x-0 bottom-0 h-[73.4%] transition-opacity duration-500 ease-out ${
+        className={`detail-divider-mask pointer-events-none absolute transition-opacity duration-500 ease-out ${
           variant === 'variant3' ? 'opacity-100' : 'opacity-0'
         }`}
         aria-hidden
@@ -84,20 +84,11 @@ function CircleDivider() {
         <img src={imgCircleMask3} alt="" className="absolute inset-0 size-full max-w-none" />
       </div>
 
-      <div
-        className="detail-divider-arrow absolute left-1/2 z-10 flex -translate-x-1/2 items-center justify-center transition-[top] duration-500 ease-out"
-        style={{ top: isExpanded ? '0' : 'calc(-.69 * var(--divider-arrow-length))' }}
-      >
-        <div
-          className={`flex-none ${variant === 'default' ? 'animate-circle-arrow-bounce' : '-rotate-90'}`}
-        >
-          <div className="detail-divider-arrow-image relative">
-            <img src={imgCircleArrow} alt="" className="absolute inset-0 size-full max-w-none" />
-          </div>
-        </div>
+      <div className="detail-divider-arrow pointer-events-none absolute z-10">
+        <img src={imgCircleArrow} alt="" className="detail-divider-arrow-image" />
       </div>
 
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[15.5%]">
+      <div className="detail-divider-wave pointer-events-none absolute inset-x-0 top-0">
         <img
           src={imgCircleWave}
           alt=""
@@ -249,7 +240,6 @@ export default function DeviceDetailsSection() {
           data-layout="thermal-copy"
           data-name="title"
         >
-          <img src={imgLineThermal} className="detail-connector" alt="" />
           <FeatureText
             title={t("Thermal Vision Switching")}
             description={t("Through remote tablet control, the camera can instantly switch between standard visual imaging and uncooled infrared thermal imaging, allowing firefighters to identify heat sources and hidden hazards in real time.")}
@@ -274,6 +264,9 @@ export default function DeviceDetailsSection() {
             description={t("A disaster-grade wireless mesh network ensures stable communication in unpredictable environments. When necessary, commanders can activate a remote manual override system to maintain operational control during critical situations.")}
           />
         </div>
+        <span className="detail-connector detail-thermal-connector" aria-hidden="true">
+          <img src={imgLineThermal} alt="" />
+        </span>
       </div>
 
       <div className="detail-group detail-group-map">

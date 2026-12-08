@@ -98,7 +98,9 @@
 }
 
 .research-mental {
+  --mental-column-gap: clamp(6px, 1.93vw, 37px);
   --mental-plot-height: clamp(145px, 12.35vw, 237px);
+  gap: 0;
   padding-inline: clamp(22px, 4.84vw, 93px);
 }
 
@@ -106,9 +108,9 @@
   position: relative;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(6px, 1.93vw, 37px);
+  gap: var(--mental-column-gap);
   min-inline-size: 0;
-  margin-block: auto 0;
+  margin-block-start: clamp(22px, 1.93vw, 37px);
   text-align: center;
 }
 
@@ -147,16 +149,19 @@
 
 .research-mental-column > p {
   margin-block-start: 12px;
-  font-size: clamp(12px, 1vw, 18px);
-  line-height: 1.35;
+  font-size: clamp(12px, 1.04vw, 20px);
+  line-height: 1.5;
   overflow-wrap: anywhere;
 }
 
 .research-mental-legend {
   display: flex;
   min-inline-size: 0;
-  align-items: center;
-  gap: 12px;
+  align-items: end;
+  gap: 10px;
+  margin-block-start: 6px;
+  /* Anchor the connector directly under the first column's center. */
+  padding-inline-start: calc((100% - 3 * var(--mental-column-gap)) / 8);
 }
 
 .research-mental-legend img {
@@ -174,7 +179,16 @@
 .research-arrow {
   display: grid;
   justify-items: center;
-  margin-block: clamp(16px, 2.25vw, 42px) 24px;
+  margin-block: clamp(-20px, calc(12px - 1.667vw), -4px) 24px;
+}
+
+.research-scroll-chevrons {
+  display: grid;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  inline-size: 37px;
+  block-size: 61px;
+  place-items: center;
+  padding-block: 2px;
 }
 
 .research-summary {
@@ -323,10 +337,17 @@
 }
 
 .persona-connector {
+  --persona-connector-length: clamp(112px, 11.5vw, 160px);
   display: grid;
-  block-size: 160px;
+  block-size: var(--persona-connector-length);
   place-items: center;
   margin-block-start: clamp(28px, 3.65vw, 70px);
+}
+
+.persona-connector img {
+  inline-size: var(--persona-connector-length);
+  block-size: calc(.3125 * var(--persona-connector-length));
+  transform: rotate(-90deg);
 }
 
 .persona-insight {
@@ -372,6 +393,10 @@
 }
 
 @media (max-width: 479px) {
+  .research-arrow {
+    margin-block-start: 12px;
+  }
+
   .persona-card-header {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -386,6 +411,5 @@
   .research-summary,
   .persona-connector {
     opacity: 1;
-    translate: none;
   }
 }

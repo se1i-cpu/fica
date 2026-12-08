@@ -8,9 +8,8 @@ import MockUpKo from '../../../public/img/main_ko.png'
 
 import { useState } from 'react'
 import ScaledArtwork from '../ui/ScaledArtwork'
+import SlideArrowButton from '../ui/SlideArrowButton'
 import type { Language } from '../../App'
-
-const imgArrow = '/img/arrow.png'
 
 const devicesCopy = {
   ko: {
@@ -176,26 +175,8 @@ export default function DevicesSection({ lang }: DevicesSectionProps) {
       </p>
 
       <div className="device-controls flex items-center gap-[22px]">
-        <button
-          type="button"
-          onClick={goPrev}
-          disabled={isFirst}
-          aria-label="이전 기기"
-          className={`relative grid size-[50px] place-items-center transition-opacity ${isFirst ? 'cursor-default opacity-30' : 'cursor-pointer opacity-100'}`}
-        >
-          <div className="absolute inset-0 size-full rounded-full bg-[#999999]" />
-          <img src={imgArrow} alt="" className="relative size-[28px] rotate-180" />
-        </button>
-        <button
-          type="button"
-          onClick={goNext}
-          disabled={isLast}
-          aria-label="다음 기기"
-          className={`relative grid size-[50px] place-items-center transition-opacity ${isLast ? 'cursor-default opacity-30' : 'cursor-pointer opacity-100'}`}
-        >
-          <div className="absolute inset-0 size-full rounded-full bg-[#999999]" />
-          <img src={imgArrow} alt="" className="relative size-[28px]" />
-        </button>
+        <SlideArrowButton variant="device" direction="previous" disabled={isFirst} label="이전 기기" onClick={goPrev} />
+        <SlideArrowButton variant="device" direction="next" disabled={isLast} label="다음 기기" onClick={goNext} />
       </div>
 
       <div

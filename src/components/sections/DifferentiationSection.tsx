@@ -8,7 +8,7 @@ import imgGogglesSlide1 from '../../assets/exported/566a3173cbc2711b40cf6ff55198
 import imgGogglesSlide2 from '../../assets/exported/643a59c6521f522ab292fa54aafb98eafa27873b.png'
 import imgGogglesSlide3 from '../../assets/exported/c6ca3b9a48bbf4bd1295e4d798b03c0b31755378.png'
 
-const imgArrow = '/img/arrow.png'
+import SlideArrowButton from '../ui/SlideArrowButton'
 
 type SlideCard = {
   image: string
@@ -162,31 +162,9 @@ function SlideSection({ section }: { section: DeviceSection }) {
           </div>
         </div>
 
-        <div className="technique-controls flex items-center gap-[22px]">
-          <button
-            type="button"
-            onClick={goPrev}
-            disabled={isFirst}
-            aria-label="이전 슬라이드"
-            className={`relative grid size-[50px] place-items-center transition-opacity ${
-              isFirst ? 'cursor-default opacity-30' : 'cursor-pointer opacity-100'
-            }`}
-          >
-            <div className="absolute inset-0 size-full rounded-full bg-[#999999]" />
-            <img src={imgArrow} alt="" className="relative size-[28px] rotate-180" />
-          </button>
-          <button
-            type="button"
-            onClick={goNext}
-            disabled={isLast}
-            aria-label="다음 슬라이드"
-            className={`relative grid size-[50px] place-items-center transition-opacity ${
-              isLast ? 'cursor-default opacity-30' : 'cursor-pointer opacity-100'
-            }`}
-          >
-            <div className="absolute inset-0 size-full rounded-full bg-[#999999]" />
-            <img src={imgArrow} alt="" className="relative size-[28px]" />
-          </button>
+        <div className="technique-controls flex items-center gap-[clamp(12px,1.15vw,22px)] self-start md:mt-[clamp(36px,3.8vw,73px)]">
+          <SlideArrowButton variant="technique" direction="previous" disabled={isFirst} label="이전 슬라이드" onClick={goPrev} />
+          <SlideArrowButton variant="technique" direction="next" disabled={isLast} label="다음 슬라이드" onClick={goNext} />
         </div>
       </div>
 

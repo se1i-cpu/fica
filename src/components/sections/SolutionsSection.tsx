@@ -104,7 +104,7 @@ function DonutChart() {
       <div className="absolute left-[-64px] top-[-64px] flex size-[479px] items-center justify-center">
         <div className="relative size-[350.652px] rotate-[30deg]">
           <svg
-            className="absolute bottom-1/2 left-1/4 right-0 top-0"
+            className="absolute left-1/4 top-0 h-1/2 w-3/4"
             viewBox="0 0 262.989 175.326"
             preserveAspectRatio="none"
             aria-hidden
@@ -120,7 +120,7 @@ function DonutChart() {
       <div className="absolute left-[-63.33px] top-[-63.5px] flex size-[478.326px] items-center justify-center">
         <div className="relative size-[350.159px] rotate-[150deg]">
           <svg
-            className="absolute bottom-1/2 left-1/4 right-0 top-0"
+            className="absolute left-1/4 top-0 h-1/2 w-3/4"
             viewBox="0 0 262.619 175.079"
             preserveAspectRatio="none"
             aria-hidden
@@ -174,24 +174,14 @@ function PieChart() {
 
       <HorizontalDashedArrow />
 
-      <div className="absolute left-[113px] top-0 flex size-[350px] items-center justify-center">
-        <div className="-rotate-90">
-          <svg viewBox="0 0 350 350" className="size-[350px]" aria-hidden>
-            <ellipse cx="175" cy="175" rx="175" ry="175" fill="#2C2C2C" />
-          </svg>
-        </div>
-      </div>
-
-      <div className="absolute left-[113px] top-0 flex size-[350px] items-center justify-center">
-        <div className="-rotate-90">
-          <svg viewBox="0 0 350 341.489" className="size-[350px]" aria-hidden>
-            <path
-              d="M350 175C350 142.719 341.071 111.066 324.201 83.544C307.33 56.0217 283.176 33.7021 254.409 19.0539C225.643 4.40571 193.385 -2.0002 161.204 0.544743C129.023 3.08968 98.1729 14.4863 72.0663 33.474C45.9597 52.4617 25.6137 78.3005 13.279 108.132C0.944219 137.964 -2.89867 170.627 2.17537 202.507C7.2494 234.387 21.0426 264.242 42.0294 288.771C63.0161 313.299 90.3785 331.545 121.09 341.489L175 175H350Z"
-              fill="#F3FF47"
-            />
-          </svg>
-        </div>
-      </div>
+      <svg viewBox="0 0 350 350" className="absolute left-[113px] top-0 size-[350px]" aria-hidden>
+        <ellipse cx="175" cy="175" rx="175" ry="175" fill="#2C2C2C" />
+        <path
+          d="M350 175C350 142.719 341.071 111.066 324.201 83.544C307.33 56.0217 283.176 33.7021 254.409 19.0539C225.643 4.40571 193.385 -2.0002 161.204 0.544743C129.023 3.08968 98.1729 14.4863 72.0663 33.474C45.9597 52.4617 25.6137 78.3005 13.279 108.132C0.944219 137.964 -2.89867 170.627 2.17537 202.507C7.2494 234.387 21.0426 264.242 42.0294 288.771C63.0161 313.299 90.3785 331.545 121.09 341.489L175 175H350Z"
+          fill="#F3FF47"
+          transform="rotate(-90 175 175)"
+        />
+      </svg>
 
       <div className="absolute left-[138px] top-[158px] w-[150px] text-[#121212]">
         <p className="font-[family-name:var(--font-clash)] text-[20px] font-semibold leading-[1.25] tracking-[-0.4px]">
@@ -307,8 +297,8 @@ export default function SolutionsSection() {
         </p>
         <div
           ref={arrowContainerRef}
-          className={`research-arrow transition-all duration-1000 ease-out ${
-            isArrowVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-[100px]'
+          className={`research-arrow transition-opacity duration-1000 ease-out ${
+            isArrowVisible ? 'opacity-100' : 'opacity-0'
           }`}
         >
           <VerticalDashedArrow />

@@ -37,8 +37,10 @@ export default function BrandingSection() {
           <img src={imgLogo} alt="" width={140} height={140} />
           <p className="font-[family-name:var(--font-clash)] font-semibold leading-[1.6] text-white">FICA</p>
         </div>
-        <img src={imgEllipse72} alt="" className="branding-connector-point" />
-        <img src={imgVector931} alt="" className="branding-connector-line" />
+        <img src={imgEllipse72} alt="" className="branding-connector-point" width={50} height={50} />
+        <span className="branding-connector-line" aria-hidden="true">
+          <img src={imgVector931} alt="" />
+        </span>
       </div>
 
       <p className="branding-description text-[24px] leading-[1.6] tracking-[-0.48px] text-[#999999]">

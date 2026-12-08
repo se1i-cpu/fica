@@ -12,8 +12,10 @@ export default function ScaledArtwork({ width, height, children }: {
   useLayoutEffect(() => {
     const element = ref.current
     if (!element) return
+    const fit = (availableWidth: number) => setScale(Math.min(1, availableWidth / width))
+    fit(element.clientWidth)
     const observer = new ResizeObserver(([entry]) => {
-      setScale(Math.min(1, entry.contentRect.width / width))
+      fit(entry.contentRect.width)
     })
     observer.observe(element)
     return () => observer.disconnect()

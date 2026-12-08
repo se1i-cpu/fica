@@ -68,7 +68,7 @@ function MentalHealthGraph({ isVisible, lang }: { isVisible: boolean; lang: Lang
         ))}
       </div>
       <div className="research-mental-legend">
-        <img src={imgGraphLegend} alt="" />
+        <img src={imgGraphLegend} alt="" width={97.5} height={50} />
         <p className="text-[16px] font-bold leading-[1.5] text-fica-yellow">{researchCopy[lang].legend}</p>
       </div>
     </article>

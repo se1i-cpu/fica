@@ -34,6 +34,7 @@
 
 .branding-section {
   --brand-unit: clamp(.6px, calc((100vw - 2 * var(--page-gutter)) / 1520), 1px);
+  container-type: inline-size;
   display: block;
 }
 
@@ -168,6 +169,17 @@
   gap: clamp(24px, 4vw, 80px);
 }
 
+.colorizable-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: currentColor;
+  mask-mode: alpha;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+}
+
 .architecture-diagram {
   overflow-x: auto;
   scrollbar-width: thin;
@@ -190,6 +202,9 @@
   }
 
   .branding-composition {
+    --brand-unit: min(calc(100cqi / 1520), 1px);
+    max-inline-size: 1520px;
+    margin-inline: auto;
     padding-block-end: calc(99 * var(--brand-unit));
   }
 
@@ -205,16 +220,26 @@
     inset-inline-start: calc(502.2 * var(--brand-unit));
     inset-block-start: calc(758.7 * var(--brand-unit));
     width: calc(50 * var(--brand-unit));
-    transform: translate(-50%, -50%) rotate(129.58deg);
+    height: calc(50 * var(--brand-unit));
+    transform: translate(-50%, -50%);
   }
 
   .branding-connector-line {
     display: block;
     inset-inline-start: calc(635.4 * var(--brand-unit));
     inset-block-start: calc(695.2 * var(--brand-unit));
-    width: calc(303.563 * var(--brand-unit));
-    aspect-ratio: 303.563 / 16;
+    width: calc(295.563 * var(--brand-unit));
+    height: calc(16 * var(--brand-unit));
     transform: translate(-50%, -50%) rotate(154.69deg);
+  }
+
+  /* The export includes the endpoint's 8px overhang. Rotate around the line itself. */
+  .branding-connector-line img {
+    display: block;
+    width: calc(303.563 * var(--brand-unit));
+    height: auto;
+    max-width: none;
+    aspect-ratio: 303.563 / 16;
   }
 
   .branding-description {

@@ -1,13 +1,13 @@
 type ColorizableSvgProps = {
-  svg: string
-  className?: string
+  src: string
 }
 
-export default function ColorizableSvg({ svg, className = '' }: ColorizableSvgProps) {
+export default function ColorizableSvg({ src }: ColorizableSvgProps) {
   return (
-    <div
-      className={`size-full ${className}`}
-      dangerouslySetInnerHTML={{ __html: svg }}
+    <span
+      aria-hidden="true"
+      className="colorizable-svg"
+      style={{ maskImage: `url("${src}")` }}
     />
   )
 }

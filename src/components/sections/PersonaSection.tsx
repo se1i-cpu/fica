@@ -11,26 +11,6 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 
 
 
-function PersonaConnectorLine() {
-  return (
-    <div
-      className="persona-connector pointer-events-none"
-      data-name="line"
-      aria-hidden
-    >
-      <div className="-rotate-90 flex-none">
-        <div className="relative h-[50px] w-[160px]">
-          <img
-            src={imgConnectorLine}
-            alt=""
-            className="absolute inset-0 size-full max-w-none"
-          />
-        </div>
-      </div>
-    </div>
-  )
-}
-
 type PersonaCardProps = {
   name: string
   age: string
@@ -165,11 +145,13 @@ export default function PersonaSection() {
         </div>
         <div
           ref={connectorRef}
-          className={`transition-all duration-1000 ease-out ${
-            isConnectorVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-[50px]'
+          className={`persona-connector pointer-events-none transition-opacity duration-1000 ease-out ${
+            isConnectorVisible ? 'opacity-100' : 'opacity-0'
           }`}
+          data-name="line"
+          aria-hidden="true"
         >
-          <PersonaConnectorLine />
+          <img src={imgConnectorLine} alt="" width={160} height={50} />
         </div>
         <div className="persona-insight text-center">
           <p className="font-[family-name:var(--font-clash)] text-[30px] font-semibold text-fica-yellow">

@@ -21,28 +21,10 @@ const arrowChevronAssets = {
 
 type ChevronAsset = keyof typeof arrowChevronAssets
 
-type ChevronFrame = {
-  asset: ChevronAsset
-  height: 17 | 18
-  insetClass: string
-}
-
-const arrowPrototypeFrames: ChevronFrame[][] = [
-  [
-    { asset: 'dim', height: 18, insetClass: 'inset-[-11.11%_-6.06%_-16.44%_-6.06%]' },
-    { asset: 'mid', height: 17, insetClass: 'inset-[-11.76%_-6.06%_-16.89%_-6.06%]' },
-    { asset: 'bright', height: 18, insetClass: 'inset-[-11.11%_-6.06%_-16.44%_-6.06%]' },
-  ],
-  [
-    { asset: 'bright', height: 18, insetClass: 'inset-[-11.11%_-6.06%_-16.44%_-6.06%]' },
-    { asset: 'dim', height: 18, insetClass: 'inset-[-11.11%_-6.06%_-16.44%_-6.06%]' },
-    { asset: 'mid', height: 17, insetClass: 'inset-[-11.76%_-6.06%_-16.89%_-6.06%]' },
-  ],
-  [
-    { asset: 'mid', height: 17, insetClass: 'inset-[-11.76%_-6.06%_-16.89%_-6.06%]' },
-    { asset: 'bright', height: 18, insetClass: 'inset-[-11.11%_-6.06%_-16.44%_-6.06%]' },
-    { asset: 'dim', height: 18, insetClass: 'inset-[-11.11%_-6.06%_-16.44%_-6.06%]' },
-  ],
+const arrowPrototypeFrames: ChevronAsset[][] = [
+  ['dim', 'mid', 'bright'],
+  ['bright', 'dim', 'mid'],
+  ['mid', 'bright', 'dim'],
 ]
 
 function ProfileAvatar({ variant, src, name }: { variant: 1 | 2; src: string; name: string }) {
@@ -118,6 +100,8 @@ function ScrollChevrons({ intervalMs = 400 }: ScrollChevronsProps) {
   const [frameIndex, setFrameIndex] = useState(0)
 
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
     const timer = window.setInterval(() => {
       setFrameIndex((current) => (current + 1) % arrowPrototypeFrames.length)
     }, intervalMs)
@@ -129,24 +113,20 @@ function ScrollChevrons({ intervalMs = 400 }: ScrollChevronsProps) {
 
   return (
     <div
-      className="relative flex h-[57px] w-[33px] flex-col items-start gap-[2px] bg-fica-black"
+      className="research-scroll-chevrons"
       data-name="arrow"
       aria-hidden
     >
-      {frame.map((chevron, index) => (
-        <div
+      {frame.map((asset, index) => (
+        <img
           key={index}
-          className="relative w-[33px] shrink-0 transition-[height] duration-300 ease-in-out"
-          style={{ height: chevron.height }}
-        >
-          <div className={`absolute ${chevron.insetClass}`}>
-            <img
-              src={arrowChevronAssets[chevron.asset]}
-              alt=""
-              className="block size-full max-w-none"
-            />
-          </div>
-        </div>
+          src={arrowChevronAssets[asset]}
+          alt=""
+          width={37}
+          height={asset === 'mid' ? 21.8716 : 22.9598}
+          className="block max-w-none"
+          style={{ height: asset === 'mid' ? 21.8716 : 22.9598 }}
+        />
       ))}
     </div>
   )
@@ -245,8 +225,8 @@ export default function PainPointsSection() {
 
           <div
             ref={arrowContainerRef}
-            className={`research-arrow transition-all duration-1000 ease-out ${
-              isArrowVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-10'
+            className={`research-arrow transition-opacity duration-1000 ease-out ${
+              isArrowVisible ? 'opacity-100' : 'opacity-0'
             }`}
           >
             <VerticalDashedArrow />
